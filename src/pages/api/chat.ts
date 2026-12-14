@@ -33,7 +33,7 @@ RULES:
 
 type Msg = { role: 'user' | 'assistant'; content: string };
 
-// Best-effort per-instance rate limit: 20 requests per IP per 10 minutes.
+// Best-effort per-instance rate limit: 40 requests per IP per 10 minutes (offices share one IP).
 const hits = new Map<string, number[]>();
 function limited(ip: string) {
   const now = Date.now();
@@ -41,11 +41,15 @@ function limited(ip: string) {
   arr.push(now);
   hits.set(ip, arr);
   if (hits.size > 5000) hits.clear();
-  return arr.length > 20;
+  return arr.length > 40;
 }
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
+
+// Health check that never touches Groq or the rate limit.
+export const GET: APIRoute = async () =>
+  json({ configured: Boolean(import.meta.env.GROQ_API_KEY || process.env.GROQ_API_KEY) });
 
 export const POST: APIRoute = async ({ request, clientAddress }) => {
   const key = import.meta.env.GROQ_API_KEY || process.env.GROQ_API_KEY;
@@ -78,7 +82,10 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
         messages: [{ role: 'system', content: PROFILE }, ...messages],
       }),
     });
-    if (!r.ok) return json({ error: 'upstream' }, 502);
+    if (!r.ok) {
+      console.error('groq error', r.status, (await r.text()).slice(0, 300));
+      return json({ error: 'upstream', status: r.status }, 502);
+    }
     const data = await r.json();
     const reply = data?.choices?.[0]?.message?.content?.trim();
     if (!reply) return json({ error: 'upstream' }, 502);
