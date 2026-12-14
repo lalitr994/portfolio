@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HeyStranger explainer animation</title>
+<meta name="claude:search" content="A looping animated explainer of an anonymous one-to-one chat app. Two phones pick interests, get matched through a central real-time server, chat with typing dots and reactions, roll an icebreaker, reveal profiles and leave, while the server stores nothing. Dark violet and pink chat style with scene chips and play controls.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#07090a;--ink:#eef4f1;--mut:#93a19b;--acc:#b794ff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:700 clamp(28px,3.6vw,44px)/1.05 "Space Grotesk",Inter,sans-serif;margin:0 0 8px;letter-spacing:-.02em}
+.sub{color:var(--mut);margin:0 0 22px;max-width:62ch}
+.stage{border-radius:22px;overflow:hidden;border:1px solid #ffffff17;background:radial-gradient(circle at 50% 40%,#17122b,#07090a 72%);box-shadow:0 40px 80px -40px #9b6bff55}
+.stage svg{display:block;width:100%;height:auto}
+.hud{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 16px;border-top:1px solid #ffffff12;background:#0a0d0ecc}
+.cap{flex:1 1 320px}
+.cap b{display:block;font:600 clamp(16px,1.7vw,20px)/1.3 "Space Grotesk",Inter;margin-bottom:2px}
+.cap code{font:13px "JetBrains Mono",monospace;color:var(--acc)}
+.ctl{display:flex;gap:6px;flex-wrap:wrap}
+.ctl button{min-height:40px;border-radius:999px;border:1px solid #ffffff22;background:#ffffff08;color:var(--mut);font:500 13px Inter;padding:0 13px;cursor:pointer}
+.ctl button.on{background:var(--acc);color:#1a0b33;border-color:var(--acc)}
+.ctl button:focus-visible,#pp:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#pp{width:44px;height:44px;border-radius:50%;border:0;background:var(--acc);color:#1a0b33;font-size:16px;cursor:pointer;flex:none}
+.bar{height:3px;background:#ffffff10}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#9b6bff,#f472b6)}
+.note{font-size:13px;color:var(--mut);margin-top:12px}
+svg text{font-family:Inter,sans-serif}
+.mono{font-family:"JetBrains Mono",monospace}
+.hd{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700}
+@media(max-width:640px){.ctl button{padding:0 10px;font-size:12px}}
+</style>
+<script>if(/[?&]embed/.test(location.search)){document.documentElement.classList.add('embed');addEventListener('DOMContentLoaded',()=>{const post=()=>parent.postMessage({animH:Math.ceil(document.body.scrollHeight)+4},'*');new ResizeObserver(post).observe(document.body);post()})}</script>
+<style>.embed body{background:transparent;overflow:hidden}.embed .band{padding:0}.embed .wrap>h1,.embed .wrap>.sub{display:none}</style>
+</head>
+<body>
+<div class="band"><div class="wrap">
+  <h1>HeyStranger: talk to someone new</h1>
+  <p class="sub">My anonymous one-to-one chat app, built and shipped solo. Two strangers meet, chat and leave, and nothing is ever stored. 23 seconds.</p>
+  <div class="stage" id="stage">
+    <svg viewBox="0 0 1600 900" id="sv" role="img" aria-label="Animated explainer: two phones match on a shared interest through a real-time server, chat with reactions and an icebreaker, reveal profiles, then one leaves; the server stores nothing">
+      <defs>
+        <linearGradient id="grad" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#9b6bff"/><stop offset="1" stop-color="#f472b6"/></linearGradient>
+        <radialGradient id="glow"><stop offset="0" stop-color="#9b6bff" stop-opacity=".45"/><stop offset="1" stop-color="#9b6bff" stop-opacity="0"/></radialGradient>
+        <clipPath id="clipL"><rect x="0" y="70" width="344" height="560"/></clipPath>
+        <clipPath id="clipR"><rect x="0" y="70" width="344" height="560"/></clipPath>
+        <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#ffffff10"/></pattern>
+      </defs>
+      <rect width="1600" height="900" fill="url(#dots)"/>
+      <text x="350" y="60" text-anchor="middle" font-size="20" fill="#93a19b">You · India</text>
+      <text x="1250" y="60" text-anchor="middle" font-size="20" fill="#93a19b">Stranger · Germany</text>
+      <g id="server"></g>
+      <g id="pkts"></g>
+      <g id="phL" transform="translate(170,80)"></g>
+      <g id="phR" transform="translate(1070,80)"></g>
+      <g id="fin"></g>
+    </svg>
+    <div class="bar"><i id="pr"></i></div>
+    <div class="hud">
+      <button id="pp" aria-label="Pause">❚❚</button>
+      <div class="cap" aria-live="polite"><b id="ct"></b><code id="cl"></code></div>
+      <div class="ctl" id="steps"></div>
+    </div>
+  </div>
+  <p class="note">Names, ages, countries and messages are sample data. The screens follow the app's real layout, colours and features.</p>
+</div></div>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg',$=id=>document.getElementById(id);
+const T=23;
+const S=[
+ {n:'Pick interests',a:0,b:3.5,t:'No signup. Pick a few interests and tap Start.',l:'socket.emit("start", {interests: ["music","travel"]})'},
+ {n:'Match',a:3.5,b:6.6,t:'The server pairs people who share the most interests, then widens to anyone after 6 seconds.',l:'match(shared: #music) → paired in memory'},
+ {n:'Chat',a:6.6,b:12.1,t:'Messages, typing dots and reactions are relayed socket to socket, live.',l:'relay("message") → delivered · saved: 0'},
+ {n:'Icebreaker',a:12.1,b:14.7,t:'Stuck? Roll an icebreaker that shows for both people.',l:'icebreaker.roll() → 1 of 30 questions'},
+ {n:'Reveal',a:14.7,b:18.3,t:'Profiles stay hidden until someone chooses to reveal, and the other can reveal back.',l:'reveal({name, age, country}) → only on tap'},
+ {n:'Next',a:18.3,b:23,t:'Press Next twice to move on. The chat is gone for good: nothing is stored.',l:'disconnect → partner notified · history: none'}];
+const cl=x=>Math.max(0,Math.min(1,x)),seg=(t,a,b)=>cl((t-a)/(b-a)),ez=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2,lerp=(a,b,k)=>a+(b-a)*k;
+const el=(tag,at,p)=>{const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);p&&p.append(e);return e};
+const txt=(at,s,p)=>{const e=el('text',at,p);e.textContent=s;return e};
+const op=(e,v)=>e.setAttribute('opacity',(+v).toFixed(3));
+const W=344,H=724;
+
+/* flag drawings */
+function flag(p,x,y,c){const g=el('g',{transform:`translate(${x},${y})`},p);
+  if(c==='IN'){el('rect',{width:24,height:6,fill:'#ff9933'},g);el('rect',{y:6,width:24,height:6,fill:'#fff'},g);el('rect',{y:12,width:24,height:6,fill:'#138808'},g);el('circle',{cx:12,cy:9,r:2.2,fill:'#000080'},g)}
+  else{el('rect',{width:24,height:6,fill:'#000'},g);el('rect',{y:6,width:24,height:6,fill:'#dd0000'},g);el('rect',{y:12,width:24,height:6,fill:'#ffce00'},g)}return g}
+
+/* messages timeline: who = L or R */
+const MS=[
+ {t:6.7,k:'sys',s:'Matched on #music'},
+ {t:6.9,k:'flag'},
+ {t:7.6,k:'msg',w:'L',s:'what are you listening to?'},
+ {t:9.4,k:'msg',w:'R',s:'lofi while coding. you?'},
+ {t:10.5,k:'msg',w:'L',s:'same, plus old Bollywood'},
+ {t:12.3,k:'ice',s:"What's your dream trip?"},
+ {t:13.2,k:'msg',w:'R',s:'Iceland. northern lights'},
+ {t:13.9,k:'msg',w:'L',s:'Japan in cherry season'},
+ {t:15.0,k:'rev',w:'L',name:'Aarav',age:27,c:'IN'},
+ {t:16.6,k:'rev',w:'R',name:'Lena',age:26,c:'DE'},
+ {t:19.2,k:'left'}];
+const REACT={i:4,t:11.3};
+
+function phone(root,side){
+  const me=side;
+  el('rect',{x:-8,y:-8,width:W+16,height:H+16,rx:52,fill:'#26233a'},root);
+  el('rect',{width:W,height:H,rx:44,fill:'#0d0d1a'},root);
+  el('rect',{x:W/2-50,y:12,width:100,height:24,rx:12,fill:'#000'},root);
+  const hd=el('g',{transform:'translate(0,44)'},root);
+  txt({x:22,y:16,'font-size':19,'font-weight':800,fill:'url(#grad)'},'HeyStranger',hd);
+  const on=txt({x:W-22,y:16,'text-anchor':'end','font-size':12,fill:'#7dffb3','font-weight':600},'● 128 online',hd);
+  el('rect',{y:30,width:W,height:1,fill:'#ffffff14'},hd);
+  /* landing */
+  const land=el('g',{},root);
+  txt({x:22,y:150,'font-size':30,'font-weight':800,fill:'#f3effc'},'Talk to',land);txt({x:22,y:186,'font-size':30,'font-weight':800,fill:'url(#grad)'},'someone new',land);
+  txt({x:22,y:218,'font-size':13,fill:'#a39fc0'},'No signup · No history · Just talk',land);
+  txt({x:22,y:270,'font-size':13,fill:'#a39fc0','font-weight':600},'Your interests',land);
+  el('rect',{x:22,y:282,width:W-44,height:56,rx:14,fill:'#15152a',stroke:'#ffffff1a'},land);
+  const myInt=me==='L'?['music','travel']:['music','movies'];const ic=[];
+  myInt.forEach((s,i)=>{const g=el('g',{transform:`translate(${34+i*104},296)`,opacity:0},land);el('rect',{width:94,height:28,rx:14,fill:'#2a2050'},g);txt({x:47,y:19,'text-anchor':'middle','font-size':13,fill:'#b794ff','font-weight':600},'#'+s,g);ic.push(g)});
+  ['coding','anime','cricket','books'].forEach((s,i)=>{const g=el('g',{transform:`translate(${22+(i%2)*150},${356+Math.floor(i/2)*40})`},land);el('rect',{width:140,height:30,rx:15,fill:'none',stroke:'#ffffff26'},g);txt({x:70,y:20,'text-anchor':'middle','font-size':13,fill:'#a39fc0'},'+ '+s,g)});
+  const startB=el('g',{},land);el('rect',{x:22,y:470,width:W-44,height:58,rx:16,fill:'url(#grad)'},startB);txt({x:W/2,y:506,'text-anchor':'middle','font-size':18,'font-weight':800,fill:'#fff'},'Start chatting',startB);
+  txt({x:W/2,y:560,'text-anchor':'middle','font-size':12,fill:'#a39fc0'},'18+ · Be kind · Report abuse',land);
+  /* searching */
+  const srch=el('g',{},root);const rings=[];
+  for(let i=0;i<3;i++)rings.push(el('circle',{cx:W/2,cy:300,r:30,fill:'none',stroke:'#9b6bff','stroke-width':3},srch));
+  el('circle',{cx:W/2,cy:300,r:26,fill:'url(#grad)'},srch);
+  txt({x:W/2,y:420,'text-anchor':'middle','font-size':18,'font-weight':700,fill:'#f3effc'},'Looking for a stranger…',srch);
+  txt({x:W/2,y:448,'text-anchor':'middle','font-size':12,fill:'#a39fc0'},'Hang tight, people are joining all the time.',srch);
+  txt({x:W/2,y:490,'text-anchor':'middle','font-size':13,fill:'#b794ff'},myInt.map(s=>'#'+s).join('  '),srch);
+  /* chat */
+  const chat=el('g',{},root);const body=el('g',{'clip-path':`url(#clip${side})`},chat);const scroll=el('g',{},body);
+  const items=[];let y=90;
+  MS.forEach((m,idx)=>{const g=el('g',{opacity:0},scroll);let h=0;
+    if(m.k==='sys'){txt({x:W/2,y:y+16,'text-anchor':'middle','font-size':12,fill:'#a39fc0'},m.s,g);h=30}
+    else if(m.k==='flag'){const c=side==='L'?'DE':'IN';flag(g,W/2-78,y+2,c);txt({x:W/2-46,y:y+16,'font-size':12,fill:'#a39fc0'},'Stranger · from '+(c==='IN'?'India':'Germany'),g);h=32}
+    else if(m.k==='msg'){const mine=m.w===me;const bw=Math.min(250,m.s.length*7.6+28);const bx=mine?W-16-bw:16;
+      el('rect',{x:bx,y,width:bw,height:38,rx:16,fill:mine?'url(#grad)':'#23223d',stroke:mine?'none':'#ffffff1a'},g);txt({x:bx+14,y:y+24,'font-size':14,fill:mine?'#fff':'#f3effc'},m.s,g);
+      if(idx===REACT.i){const r=el('g',{opacity:0},g);el('circle',{cx:mine?bx+6:bx+bw-6,cy:y+38,r:13,fill:'#15152a',stroke:'#ffffff26'},r);txt({x:mine?bx+6:bx+bw-6,y:y+43,'text-anchor':'middle','font-size':13,fill:'#ff5c8a'},'♥',r);m['r'+side]=r}h=52}
+    else if(m.k==='ice'){el('rect',{x:30,y,width:W-60,height:62,rx:18,fill:'#2a2238',stroke:'#c9a94a77'},g);txt({x:W/2,y:y+24,'text-anchor':'middle','font-size':11,fill:'#e8c76a','font-weight':700},'ICEBREAKER',g);txt({x:W/2,y:y+46,'text-anchor':'middle','font-size':15,fill:'#f3effc'},m.s,g);h=76}
+    else if(m.k==='rev'){const mine=m.w===me;el('rect',{x:30,y,width:W-60,height:mine?40:96,rx:18,fill:mine?'none':'#1f1838',stroke:mine?'#ffffff1a':'#f472b688'},g);
+      if(mine)txt({x:W/2,y:y+25,'text-anchor':'middle','font-size':13,fill:'#a39fc0'},'You revealed yourself',g);
+      else{el('rect',{x:46,y:y+16,width:46,height:46,rx:14,fill:'url(#grad)'},g);txt({x:69,y:y+46,'text-anchor':'middle','font-size':20,'font-weight':800,fill:'#fff'},m.name[0],g);
+        txt({x:104,y:y+36,'font-size':17,'font-weight':700,fill:'#f3effc'},`${m.name}, ${m.age}`,g);flag(g,104,y+46,m.c);txt({x:134,y:y+60,'font-size':13,fill:'#a39fc0'},m.c==='IN'?'India':'Germany',g);
+        if(m.w==='L'){const rb=el('g',{},g);el('rect',{x:W-136,y:y+60,width:92,height:26,rx:10,fill:'url(#grad)'},rb);txt({x:W-90,y:y+78,'text-anchor':'middle','font-size':12,fill:'#fff','font-weight':700},'Reveal back',rb)}}
+      h=mine?52:108}
+    else if(m.k==='left'){if(side==='L'){txt({x:W/2,y:y+16,'text-anchor':'middle','font-size':13,fill:'#f472b6','font-weight':600},'Stranger left the chat.',g);h=30}}
+    items.push({g,t:m.t,y,h,m});y+=h});
+  /* typing dots on L phone while R types */
+  const typing=el('g',{opacity:0},scroll);el('rect',{x:16,y:0,width:64,height:34,rx:16,fill:'#23223d'},typing);const td=[0,1,2].map(i=>el('circle',{cx:34+i*14,cy:17,r:4,fill:'#a39fc0'},typing));
+  /* composer */
+  const comp=el('g',{transform:`translate(0,${H-86})`},chat);el('rect',{width:W,height:1,fill:'#ffffff14'},comp);
+  const nextB=el('rect',{x:14,y:16,width:70,height:46,rx:14,fill:'#15152a',stroke:'#ffffff26','stroke-width':1.5},comp);const nextT=txt({x:49,y:45,'text-anchor':'middle','font-size':14,'font-weight':800,fill:'#b794ff'},'Next',comp);
+  el('rect',{x:92,y:16,width:170,height:46,rx:14,fill:'#15152a',stroke:'#ffffff1a'},comp);txt({x:106,y:44,'font-size':13,fill:'#6f6a8f'},'Type a message…',comp);
+  el('rect',{x:270,y:16,width:60,height:46,rx:14,fill:'url(#grad)'},comp);txt({x:300,y:45,'text-anchor':'middle','font-size':14,'font-weight':800,fill:'#fff'},'Send',comp);
+  return {land,srch,chat,rings,ic,startB,items,typing,td,scroll,nextB,nextT,on};
+}
+const P={L:phone($('phL'),'L'),R:phone($('phR'),'R')};
+
+/* server */
+const sv=$('server');el('circle',{cx:800,cy:430,r:200,fill:'url(#glow)'},sv);
+const ring=el('circle',{cx:800,cy:430,r:110,fill:'none',stroke:'#9b6bff','stroke-width':2,'stroke-dasharray':'6 10'},sv);
+el('rect',{x:660,y:360,width:280,height:140,rx:24,fill:'#120f22',stroke:'#9b6bff','stroke-width':2},sv);
+txt({x:800,y:404,'text-anchor':'middle','font-size':22,class:'hd',fill:'#f3effc'},'Socket.IO server',sv);
+txt({x:800,y:432,'text-anchor':'middle','font-size':14,fill:'#a39fc0'},'in memory only',sv);
+const svs=txt({x:800,y:468,'text-anchor':'middle','font-size':15,fill:'#b794ff',class:'mono'},'',sv);
+const stored=txt({x:800,y:548,'text-anchor':'middle','font-size':16,fill:'#7dffb3',class:'mono'},'messages stored: 0',sv);
+const wires=[el('path',{d:'M530 430H660',stroke:'#ffffff22','stroke-width':3},sv),el('path',{d:'M940 430H1070',stroke:'#ffffff22','stroke-width':3},sv)];
+const pk=$('pkts'),pkts=MS.filter(m=>m.k==='msg'||m.k==='rev'||m.k==='ice').map(m=>({m,c:el('circle',{r:9,fill:m.k==='ice'?'#e8c76a':'url(#grad)'},pk)}));
+const fin=$('fin'),fins=[];['Next.js 16 · React 19','Socket.IO · Node 24','Vercel + Render · free tier'].forEach((s,i)=>{const g=el('g',{transform:`translate(800,${630+i*52})`,opacity:0},fin);el('rect',{x:-150,y:-22,width:300,height:42,rx:21,fill:'#120f22',stroke:'#ffffff26'},g);txt({'text-anchor':'middle',y:6,'font-size':15,fill:'#f3effc'},s,g);fins.push(g)});
+
+/* hud */
+const steps=$('steps');steps.innerHTML=S.map((s,i)=>`<button data-i="${i}">${s.n}</button>`).join('');const sb=[...steps.children];
+let t=0,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,last=performance.now(),vis=true,cur=-1;
+if(!playing){t=14.2;$('pp').textContent='▶';$('pp').setAttribute('aria-label','Play')}
+steps.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;t=S[+b.dataset.i].a+.01;render()});
+$('pp').addEventListener('click',()=>{playing=!playing;$('pp').textContent=playing?'❚❚':'▶';$('pp').setAttribute('aria-label',playing?'Pause':'Play');last=performance.now()});
+const vio=new IntersectionObserver(es=>{vis=es[0].isIntersecting});vio.observe($('stage'));
+
+function render(){
+  const si=Math.max(0,S.findIndex(s=>t>=s.a&&t<s.b));
+  if(si!==cur){cur=si;sb.forEach((b,i)=>b.classList.toggle('on',i===si));$('ct').textContent=S[si].t;$('cl').textContent=S[si].l}
+  $('pr').style.width=(t/T*100)+'%';
+  ring.setAttribute('transform',`rotate(${t*30} 800 430)`);
+  ['L','R'].forEach(sd=>{const p=P[sd];
+    const reSearch=sd==='R'&&t>19.3;
+    op(p.land,1-seg(t,3.3,3.6));p.land.style.display=t>3.6?'none':'';
+    op(p.srch,(t>3.4&&t<6.7)||reSearch?1:0);
+    op(p.chat,t>=6.6&&!reSearch?1:0);
+    p.rings.forEach((r,i)=>{const k=((t*0.8+i/3)%1+1)%1;r.setAttribute('r',30+k*90);op(r,1-k)});
+    p.ic.forEach((g,i)=>op(g,seg(t,.6+i*.6+(sd==='R'?.3:0),.9+i*.6+(sd==='R'?.3:0))));
+    const pressed=t>2.8&&t<3.2;p.startB.setAttribute('transform',pressed?`translate(${W/2},499) scale(.95) translate(${-W/2},-499)`:'');
+    let bottom=90;p.items.forEach(it=>{const show=t>=it.t&&!(sd==='L'&&it.m.k==='left'&&false);op(it.g,show?seg(t,it.t,it.t+.25):0);if(t>=it.t&&it.h)bottom=it.y+it.h});
+    const typ=sd==='L'&&t>8.4&&t<9.4;op(p.typing,typ?1:0);p.typing.setAttribute('transform',`translate(0,${bottom})`);p.td.forEach((d,i)=>d.setAttribute('cy',17-Math.max(0,Math.sin(t*10-i))*5));
+    if(typ)bottom+=46;
+    const shift=Math.max(0,bottom-(70+560-10));p.scroll.setAttribute('transform',`translate(0,${-shift})`);
+    const r=MS[REACT.i]['r'+sd];if(r)op(r,seg(t,REACT.t,REACT.t+.2));
+    const arm=sd==='R'&&t>18.5&&t<19.2;p.nextB.setAttribute('fill',arm?'#f472b6':'#15152a');p.nextT.textContent=arm?'Sure?':'Next';p.nextT.setAttribute('fill',arm?'#fff':'#b794ff')});
+  /* server */
+  svs.textContent=t<3.4?'waiting: 0':t<6.2?'waiting: 2':t<19.2?'pairs: 1 · relaying':'waiting: 1';
+  wires.forEach(w=>w.setAttribute('stroke',t>6.2&&t<19.2?'#9b6bff':'#ffffff22'));
+  pkts.forEach(({m,c})=>{const k=seg(t,m.t-.6,m.t);const from=m.w==='R'?1070:530,to=m.w==='R'?530:1070;const live=k>0&&k<1;
+    if(m.k==='ice'){c.setAttribute('cx',800);c.setAttribute('cy',lerp(430,430,k));op(c,0)}else{c.setAttribute('cx',lerp(from,to,k));c.setAttribute('cy',430);op(c,live?1:0)}});
+  fins.forEach((g,i)=>op(g,seg(t,19.8+i*.4,20.2+i*.4)));
+}
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(playing&&vis){t+=dt;if(t>=T){t=0;cur=-1}render()}requestAnimationFrame(frame)}
+window.hsSeek=x=>{t=x;cur=-1;render()};
+render();requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dreamjar explainer animation</title>
+<meta name="claude:search" content="A looping animated explainer of a dream journal app. A phone records a spoken dream with a live transcript, an AI writes a four-page story, paints each page, plays it as a narrated storybook, saves it to a journal with a streak, and makes a shareable story card. Night-sky purple and peach storybook style with scene chips and play controls.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Nunito:wght@400;600;700;800&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#07090a;--ink:#eef4f1;--mut:#a69fc4;--peach:#f4b393;--lav:#b8a6f0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:700 clamp(28px,3.6vw,44px)/1.05 "Space Grotesk",sans-serif;margin:0 0 8px;letter-spacing:-.02em}
+.sub{color:#93a19b;margin:0 0 22px;max-width:62ch}
+.stage{border-radius:22px;overflow:hidden;border:1px solid #ffffff17;background:radial-gradient(circle at 50% 30%,#2e2758,#17142e 55%,#07090a 85%);box-shadow:0 40px 80px -40px #b8a6f066}
+.stage svg{display:block;width:100%;height:auto}
+.hud{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 16px;border-top:1px solid #ffffff12;background:#0a0d0ecc}
+.cap{flex:1 1 320px}
+.cap b{display:block;font:600 clamp(16px,1.7vw,20px)/1.3 "Space Grotesk";margin-bottom:2px}
+.cap code{font:13px "JetBrains Mono",monospace;color:var(--peach)}
+.ctl{display:flex;gap:6px;flex-wrap:wrap}
+.ctl button{min-height:40px;border-radius:999px;border:1px solid #ffffff22;background:#ffffff08;color:#a69fc4;font:600 13px Nunito;padding:0 13px;cursor:pointer}
+.ctl button.on{background:var(--peach);color:#2a1206;border-color:var(--peach)}
+.ctl button:focus-visible,#pp:focus-visible{outline:2px solid var(--peach);outline-offset:2px}
+#pp{width:44px;height:44px;border-radius:50%;border:0;background:var(--peach);color:#2a1206;font-size:16px;cursor:pointer;flex:none}
+.bar{height:3px;background:#ffffff10}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--lav),var(--peach))}
+.note{font-size:13px;color:#93a19b;margin-top:12px}
+svg text{font-family:Nunito,sans-serif}
+.mono{font-family:"JetBrains Mono",monospace}
+.ser{font-family:Fraunces,Georgia,serif;font-weight:600}
+.hd{font-family:"Space Grotesk",sans-serif;font-weight:700}
+@media(max-width:640px){.ctl button{padding:0 10px;font-size:12px}}
+</style>
+<script>if(/[?&]embed/.test(location.search)){document.documentElement.classList.add('embed');addEventListener('DOMContentLoaded',()=>{const post=()=>parent.postMessage({animH:Math.ceil(document.body.scrollHeight)+4},'*');new ResizeObserver(post).observe(document.body);post()})}</script>
+<style>.embed body{background:transparent;overflow:hidden}.embed .band{padding:0}.embed .wrap>h1,.embed .wrap>.sub{display:none}</style>
+</head>
+<body>
+<div class="band"><div class="wrap">
+  <h1>Dreamjar: speak a dream, get a storybook</h1>
+  <p class="sub">My AI dream journal, built and shipped solo on free tiers. From last night's dream to a painted, narrated story, in 24 seconds.</p>
+  <div class="stage" id="stage">
+    <svg viewBox="0 0 1600 900" role="img" aria-label="Animated explainer: a spoken dream becomes a live transcript, an AI writes a four-page story, each page is painted, the storybook plays with narration, it saves to a journal, and a share card is made">
+      <defs>
+        <linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2a6e"/><stop offset="1" stop-color="#c9a7e8"/></linearGradient>
+        <linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14213d"/><stop offset="1" stop-color="#4a5a9a"/></linearGradient>
+        <linearGradient id="sky3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a9ee0"/><stop offset="1" stop-color="#f6d3b8"/></linearGradient>
+        <linearGradient id="sky4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4b393"/><stop offset="1" stop-color="#ffe7a8"/></linearGradient>
+        <radialGradient id="mic"><stop offset="0" stop-color="#f4b393"/><stop offset="1" stop-color="#e48a6a"/></radialGradient>
+        <symbol id="sc0" viewBox="0 0 300 300"><rect width="300" height="300" fill="url(#sky1)"/><circle cx="225" cy="70" r="34" fill="#fff6d6"/><circle cx="240" cy="60" r="30" fill="#c9a7e8"/><path d="M0 210C80 180 160 205 300 175V300H0Z" fill="#8b6fd0"/><path d="M0 240C90 220 190 248 300 222V300H0Z" fill="#6a52b0"/><g transform="translate(110,150)"><ellipse cx="40" cy="22" rx="58" ry="18" fill="#fff"/><ellipse cx="62" cy="12" rx="34" ry="18" fill="#fff"/><rect x="14" y="-12" width="62" height="26" rx="6" fill="#ffc94a"/><rect x="22" y="-6" width="12" height="9" rx="2" fill="#7ec8ff"/><rect x="40" y="-6" width="12" height="9" rx="2" fill="#7ec8ff"/><rect x="58" y="-6" width="12" height="9" rx="2" fill="#7ec8ff"/></g><circle cx="60" cy="60" r="2.5" fill="#fff"/><circle cx="120" cy="40" r="2" fill="#fff"/><circle cx="170" cy="95" r="2" fill="#fff"/></symbol>
+        <symbol id="sc1" viewBox="0 0 300 300"><rect width="300" height="300" fill="url(#sky2)"/><g fill="#fff"><circle cx="40" cy="50" r="2"/><circle cx="90" cy="30" r="2.5"/><circle cx="150" cy="70" r="2"/><circle cx="250" cy="40" r="2"/><circle cx="200" cy="100" r="1.8"/></g><path d="M0 230C70 190 140 200 220 230L300 250V300H0Z" fill="#26325e"/><rect x="190" y="120" width="34" height="110" fill="#f3effc"/><rect x="190" y="150" width="34" height="16" fill="#f4b393"/><rect x="190" y="190" width="34" height="16" fill="#f4b393"/><path d="M184 120h46l-8-22h-30z" fill="#e48a6a"/><path d="M207 104L60 60V150z" fill="#fff6d6" opacity=".35"/></symbol>
+        <symbol id="sc2" viewBox="0 0 300 300"><rect width="300" height="300" fill="url(#sky3)"/><g transform="translate(150,110)"><ellipse rx="96" ry="40" fill="#5b6fb8"/><ellipse cx="-20" cy="14" rx="70" ry="22" fill="#cdd6f5"/><path d="M90 0l40-26v52z" fill="#5b6fb8"/><circle cx="-60" cy="-8" r="6" fill="#14213d"/></g><g fill="#4a3f6e"><rect x="20" y="220" width="40" height="80"/><rect x="70" y="200" width="36" height="100"/><rect x="120" y="230" width="50" height="70"/><rect x="180" y="210" width="38" height="90"/><rect x="228" y="235" width="52" height="65"/></g><g fill="#ffe7a8"><rect x="30" y="236" width="8" height="8"/><rect x="82" y="216" width="8" height="8"/><rect x="190" y="226" width="8" height="8"/></g></symbol>
+        <symbol id="sc3" viewBox="0 0 300 300"><rect width="300" height="300" fill="url(#sky4)"/><circle cx="150" cy="200" r="70" fill="#fff6d6"/><path d="M0 210C80 180 200 230 300 200V300H0Z" fill="#9bc48a"/><path d="M0 245C100 225 200 260 300 238V300H0Z" fill="#6fa36a"/><g transform="translate(120,212)"><rect width="62" height="24" rx="6" fill="#ffc94a"/><circle cx="14" cy="26" r="6" fill="#3a2c4a"/><circle cx="48" cy="26" r="6" fill="#3a2c4a"/></g></symbol>
+        <clipPath id="scr"><rect width="344" height="724" rx="44"/></clipPath>
+      </defs>
+      <g id="stars"></g>
+      <g id="left"></g>
+      <g id="right"></g>
+      <g id="phone" transform="translate(628,90)"></g>
+      <g id="share"></g>
+    </svg>
+    <div class="bar"><i id="pr"></i></div>
+    <div class="hud">
+      <button id="pp" aria-label="Pause">❚❚</button>
+      <div class="cap" aria-live="polite"><b id="ct"></b><code id="cl"></code></div>
+      <div class="ctl" id="steps"></div>
+    </div>
+  </div>
+  <p class="note">The dream and illustrations are drawn samples in the app's watercolor-storybook spirit. Screens follow the app's real flow, colours and features.</p>
+</div></div>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg',$=id=>document.getElementById(id);
+const T=24;
+const S=[
+ {n:'Speak',a:0,b:5,t:'Hold to talk: the dream appears as you speak. Pick a mood and a picture style.',l:'speech.live() → transcript · fallback: Groq Whisper → Workers AI'},
+ {n:'Write',a:5,b:8.6,t:'A Cloudflare Worker asks Llama 3.3 70B to write a 3–4 page story as JSON.',l:'POST /dreams → story.json · 4 pages · softened for comfort'},
+ {n:'Paint',a:8.6,b:13.5,t:'Each page is painted in one fixed watercolor style, one request at a time.',l:''},
+ {n:'Storybook',a:13.5,b:18,t:'The story plays with slow pans, typewriter text and read-aloud narration.',l:'speechSynthesis.speak(page_1) · auto page turn'},
+ {n:'Journal',a:18,b:21,t:'Every dream saves to a private journal with streaks and a mood summary.',l:'supabase: row-level security · private per user'},
+ {n:'Share',a:21,b:24,t:'A 9:16 story card and 10-second video are made on the phone, ready to share.',l:'canvas + MediaRecorder → story.webm · on device'}];
+const cl=x=>Math.max(0,Math.min(1,x)),seg=(t,a,b)=>cl((t-a)/(b-a)),ez=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2,lerp=(a,b,k)=>a+(b-a)*k;
+const el=(tag,at,p)=>{const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);p&&p.append(e);return e};
+const txt=(at,s,p)=>{const e=el('text',at,p);e.textContent=s;return e};
+const op=(e,v)=>e.setAttribute('opacity',(+v).toFixed(3));
+const W=344,H=724;
+
+/* stars */
+for(let i=0;i<70;i++)el('circle',{cx:(i*211)%1600,cy:(i*97)%900,r:(i%3)*.6+.8,fill:'#fff',opacity:.15+(i%5)*.08},$('stars'));
+
+/* phone shell */
+const ph=$('phone');el('rect',{x:-9,y:-9,width:W+18,height:H+18,rx:53,fill:'#2b2547'},ph);
+const scr=el('g',{'clip-path':'url(#scr)'},ph);el('rect',{width:W,height:H,fill:'#17142e'},scr);
+el('rect',{x:W/2-50,y:12,width:100,height:24,rx:12,fill:'#000'},ph);
+
+/* screen 1: capture */
+const s1=el('g',{},scr);
+txt({x:24,y:84,'font-size':14,fill:'#a69fc4','font-weight':700},'Dreamjar',s1);
+txt({x:24,y:126,'font-size':27,class:'ser',fill:'#f3effc'},"Catch today's dream",s1);
+el('rect',{x:20,y:146,width:W-40,height:150,rx:18,fill:'#221d42'},s1);
+const tl=[0,1,2,3].map(i=>txt({x:36,y:178+i*26,'font-size':15,fill:'#f3effc'},'',s1));
+const DREAM=['I was floating over a purple','sea on a cloud shaped like','my old school bus, and the','moon kept waving at me…'];
+const rings=[0,1,2].map(()=>el('circle',{cx:W/2,cy:396,r:52,fill:'none',stroke:'#f4b393','stroke-width':3},s1));
+el('circle',{cx:W/2,cy:396,r:52,fill:'url(#mic)'},s1);
+el('rect',{x:W/2-10,y:372,width:20,height:34,rx:10,fill:'#2a1206'},s1);el('path',{d:`M${W/2-18} 396a18 18 0 0 0 36 0M${W/2} 414v10`,stroke:'#2a1206','stroke-width':3.5,fill:'none'},s1);
+const hold=txt({x:W/2,y:476,'text-anchor':'middle','font-size':14,fill:'#a69fc4'},'Hold to talk',s1);
+txt({x:24,y:516,'font-size':14,fill:'#a69fc4','font-weight':700},'How did it feel?',s1);
+const moods=['Happy','Weird','Scary','Calm'].map((m,i)=>{const g=el('g',{transform:`translate(${20+i*77},530)`},s1);const r=el('rect',{width:70,height:34,rx:17,fill:'none',stroke:'#ffffff2a'},g);const x=txt({x:35,y:22,'text-anchor':'middle','font-size':13,fill:'#f3effc'},m,g);return{r,x}});
+txt({x:24,y:600,'font-size':14,fill:'#a69fc4','font-weight':700},'Picture style',s1);
+const styles=['Storybook','Painterly','Cinematic'].map((m,i)=>{const g=el('g',{transform:`translate(${20+i*104},614)`},s1);const r=el('rect',{width:96,height:34,rx:17,fill:'none',stroke:'#ffffff2a'},g);const x=txt({x:48,y:22,'text-anchor':'middle','font-size':13,fill:'#f3effc'},m,g);return{r,x}});
+const go=el('g',{},s1);el('rect',{x:20,y:664,width:W-40,height:44,rx:22,fill:'#f4b393'},go);txt({x:W/2,y:692,'text-anchor':'middle','font-size':16,'font-weight':800,fill:'#2a1206'},'Make my storybook',go);
+
+/* screen 2: writing */
+const s2=el('g',{},scr);
+const moon=el('g',{transform:`translate(${W/2},300)`},s2);el('circle',{r:56,fill:'#fff6d6'},moon);el('circle',{cx:22,cy:-14,r:52,fill:'#17142e'},moon);
+txt({x:W/2,y:420,'text-anchor':'middle','font-size':24,class:'ser',fill:'#f3effc'},'Writing your story…',s2);
+txt({x:W/2,y:452,'text-anchor':'middle','font-size':14,fill:'#a69fc4'},'Turning your words into pages',s2);
+const wdots=[0,1,2].map(i=>el('circle',{cx:W/2-20+i*20,cy:492,r:6,fill:'#b8a6f0'},s2));
+
+/* screen 3: painting */
+const s3=el('g',{},scr);
+txt({x:W/2,y:110,'text-anchor':'middle','font-size':24,class:'ser',fill:'#f3effc'},'The Cloud Bus',s3);
+const pnt=txt({x:W/2,y:140,'text-anchor':'middle','font-size':14,fill:'#a69fc4'},'',s3);
+const thumbs=[0,1,2,3].map(i=>{const x=24+(i%2)*154,y=170+Math.floor(i/2)*230;const id='cp'+i;const cp=el('clipPath',{id},s3);const cr=el('rect',{x,y,width:142,height:0},cp);
+  el('rect',{x,y,width:142,height:214,rx:14,fill:'#221d42',stroke:'#ffffff1a'},s3);const cg=el('g',{'clip-path':`url(#${id})`},s3);el('use',{href:'#sc'+i,x,y,width:142,height:214,preserveAspectRatio:'xMidYMid slice'},cg);
+  const br=el('rect',{x,y,width:142,height:4,fill:'#f4b393'},s3);txt({x:x+10,y:y+204,'font-size':12,fill:'#fff','font-weight':700},'Page '+(i+1),s3);return{cr,br,y}});
+const prog=el('rect',{x:24,y:660,width:0,height:8,rx:4,fill:'#f4b393'},s3);el('rect',{x:24,y:660,width:W-48,height:8,rx:4,fill:'#ffffff14'},s3);
+
+/* screen 4: storybook */
+const s4=el('g',{},scr);
+const pages=el('g',{},s4);
+const pg=[0,1].map(i=>{const g=el('g',{},pages);const u=el('use',{href:'#sc'+i,x:0,y:0,width:W,height:H,preserveAspectRatio:'xMidYMid slice'},g);return{g,u}});
+el('rect',{x:16,y:506,width:W-32,height:150,rx:18,fill:'#fffaf2'},s4);
+const sl=[0,1,2].map(i=>txt({x:34,y:546+i*28,'font-size':18,class:'ser',fill:'#3a2c4a'},'',s4));
+const ST=[['I floated over a purple sea','on a cloud shaped like my','old school bus…'],['A lighthouse blinked hello,','and every star leaned in','to listen.']];
+const rb=el('g',{},s4);el('rect',{x:W/2-80,y:670,width:160,height:38,rx:19,fill:'#17142ecc'},rb);txt({x:W/2-36,y:695,'text-anchor':'middle','font-size':13,fill:'#fff','font-weight':700},'Read it to me',rb);
+const sbars=[0,1,2,3].map(i=>el('rect',{x:W/2+30+i*9,y:680,width:5,height:18,rx:2.5,fill:'#f4b393'},rb));
+const pdots=[0,1,2,3].map(i=>el('circle',{cx:W/2-27+i*18,cy:60,r:4,fill:'#fff'},s4));
+
+/* screen 5: journal */
+const s5=el('g',{},scr);
+txt({x:24,y:100,'font-size':28,class:'ser',fill:'#f3effc'},'Dream journal',s5);
+el('rect',{x:20,y:120,width:W-40,height:90,rx:18,fill:'#221d42'},s5);
+txt({x:36,y:152,'font-size':20,'font-weight':800,fill:'#f4b393'},'5 nights in a row',s5);
+const moons=[0,1,2,3,4,5,6].map(i=>{const g=el('g',{transform:`translate(${46+i*40},182)`},s5);el('circle',{r:12,fill:i<5?'#fff6d6':'#ffffff1a'},g);if(i<5)el('circle',{cx:5,cy:-4,r:11,fill:'#221d42'},g);return g});
+const JR=[['The Cloud Bus','Tonight · Weird',0],['Lighthouse Choir','Yesterday · Calm',1],['Sky Whale','Wed · Happy',2],['Sunrise Ride','Tue · Happy',3]];
+const jr=JR.map(([a,b,s],i)=>{const g=el('g',{transform:`translate(20,${232+i*92})`},s5);el('rect',{width:W-40,height:80,rx:16,fill:'#221d42'},g);el('use',{href:'#sc'+s,x:10,y:10,width:60,height:60,preserveAspectRatio:'xMidYMid slice'},g);
+  txt({x:84,y:36,'font-size':17,class:'ser',fill:'#f3effc'},a,g);txt({x:84,y:60,'font-size':13,fill:'#a69fc4'},b,g);return g});
+txt({x:24,y:622,'font-size':14,fill:'#a69fc4','font-weight':700},'Last 30 days',s5);
+[['Happy',.45,'#ffd98a'],['Weird',.3,'#b8a6f0'],['Calm',.18,'#9fd8c8'],['Scary',.07,'#f48f8f']].reduce((x,[m,v,c])=>{el('rect',{x,y:636,width:(W-48)*v-3,height:16,rx:4,fill:c},s5);return x+(W-48)*v},24);
+
+/* callouts */
+function callout(p,x,y,w,title,sub,acc){const g=el('g',{transform:`translate(${x},${y})`,opacity:0},p);el('rect',{width:w,height:sub?92:58,rx:18,fill:'#120f24',stroke:acc||'#ffffff26','stroke-width':1.5},g);
+  txt({x:20,y:36,'font-size':19,class:'hd',fill:'#f3effc'},title,g);if(sub)txt({x:20,y:66,'font-size':14,fill:'#a69fc4',class:'mono'},sub,g);return g}
+const L=$('left'),R=$('right');
+const C={
+ sp1:callout(L,80,250,440,'Live speech to text','Web Speech API in the browser','#b8a6f0'),
+ sp2:callout(L,80,370,440,'Server fallback','Groq Whisper → Workers AI Whisper'),
+ sp3:callout(L,80,490,440,'Bot protection','Cloudflare Turnstile'),
+ w1:callout(R,1080,200,440,'Cloudflare Worker','all AI calls, behind adapters','#f4b393'),
+ w2:callout(R,1080,320,440,'Llama 3.3 70B on Groq','fallback: Workers AI Llama'),
+ w3:callout(R,1080,600,440,'Safety','dark content softened twice'),
+ p1:callout(R,1080,250,440,'FLUX.1 schnell','Workers AI · fallback: Pollinations','#f4b393'),
+ p2:callout(R,1080,370,440,'One request per page','progress shown · retry one scene'),
+ p3:callout(R,1080,490,440,'Same watercolor style','on every page of every dream'),
+ b1:callout(L,80,280,440,'Fix details','AI rewrites a page from your correction','#b8a6f0'),
+ b2:callout(L,80,400,440,'Redraw scene','up to 3 per page'),
+ b3:callout(L,80,520,440,'Read it to me','browser narration · auto page turn'),
+ j1:callout(R,1080,280,440,'Private by design','Supabase · Google login · row-level security','#b8a6f0'),
+ j2:callout(R,1080,400,440,'Fair use limits','1 dream a day · daily caps per user'),
+ x1:callout(L,80,330,440,'React PWA','installs like an app','#f4b393'),
+ x2:callout(L,80,450,440,'Free tiers only','no card on file anywhere')};
+/* JSON card */
+const js=el('g',{transform:'translate(1080,440)',opacity:0},R);el('rect',{width:440,height:136,rx:16,fill:'#0b0a16',stroke:'#ffffff1f'},js);
+['{ "title": "The Cloud Bus",','  "pages": [ { "text": "I floated…",','      "scene": "purple sea, cloud bus" },','    … 3 more ] }'].forEach((s,i)=>txt({x:18,y:32+i*28,'font-size':14,class:'mono',fill:i?'#c9c3e6':'#f4b393'},s,js));
+
+/* share card */
+const sh=$('share');const card=el('g',{opacity:0},sh);el('rect',{x:-130,y:-230,width:260,height:460,rx:22,fill:'#fffaf2'},card);
+el('use',{href:'#sc0',x:-114,y:-214,width:228,height:300,preserveAspectRatio:'xMidYMid slice'},card);
+txt({x:0,y:126,'text-anchor':'middle','font-size':24,class:'ser',fill:'#3a2c4a'},'The Cloud Bus',card);txt({x:0,y:156,'text-anchor':'middle','font-size':14,fill:'#7a6a8a'},'a dream from last night',card);
+txt({x:0,y:206,'text-anchor':'middle','font-size':13,fill:'#a08fb0','font-weight':700},'Dreamjar',card);
+const sl2=el('g',{opacity:0},sh);[['PNG story card',0],['10-second video',1],['Hide dream text option',2]].forEach(([s,i])=>{const g=el('g',{transform:`translate(1180,${330+i*70})`},sl2);el('rect',{width:300,height:52,rx:26,fill:'#120f24',stroke:'#f4b39388'},g);txt({x:150,y:33,'text-anchor':'middle','font-size':17,fill:'#f3effc'},s,g)});
+
+/* hud */
+const steps=$('steps');steps.innerHTML=S.map((s,i)=>`<button data-i="${i}">${s.n}</button>`).join('');const sb=[...steps.children];
+let t=0,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,last=performance.now(),vis=true,cur=-1;
+if(!playing){t=15;$('pp').textContent='▶';$('pp').setAttribute('aria-label','Play')}
+steps.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;t=S[+b.dataset.i].a+.01;render()});
+$('pp').addEventListener('click',()=>{playing=!playing;$('pp').textContent=playing?'❚❚':'▶';$('pp').setAttribute('aria-label',playing?'Pause':'Play');last=performance.now()});
+const vio=new IntersectionObserver(es=>{vis=es[0].isIntersecting});vio.observe($('stage'));
+const vis2=(g,a,b)=>{const o=Math.min(seg(t,a,a+.35),1-seg(t,b-.35,b));op(g,o);g.style.display=o<=0?'none':''};
+
+function render(){
+  const si=Math.max(0,S.findIndex(s=>t>=s.a&&t<s.b));
+  if(si!==cur){cur=si;sb.forEach((b,i)=>b.classList.toggle('on',i===si));$('ct').textContent=S[si].t;$('cl').textContent=S[si].l}
+  $('pr').style.width=(t/T*100)+'%';
+  [[s1,0,5.2],[s2,4.9,8.8],[s3,8.5,13.7],[s4,13.4,18.2],[s5,17.9,21.2]].forEach(([g,a,b])=>vis2(g,a===0?-1:a,b));
+  if(t>=21){op(s5,1);s5.style.display=''}
+  /* 1 */
+  const talking=t>.6&&t<3.6;rings.forEach((r,i)=>{const k=((t*.9+i/3)%1+1)%1;r.setAttribute('r',52+k*48);op(r,talking?(1-k)*.8:0)});
+  hold.textContent=talking?'Listening…':'Hold to talk';
+  let n=Math.floor(DREAM.join('').length*seg(t,.7,3.5));tl.forEach((e,i)=>{const s=DREAM[i],k=Math.max(0,Math.min(s.length,n));e.textContent=s.slice(0,k);n-=s.length});
+  moods.forEach((m,i)=>{const on=i===1&&t>3.8;m.r.setAttribute('fill',on?'#b8a6f0':'none');m.r.setAttribute('stroke',on?'#b8a6f0':'#ffffff2a');m.x.setAttribute('fill',on?'#17142e':'#f3effc')});
+  styles.forEach((m,i)=>{const on=i===0&&t>4.2;m.r.setAttribute('fill',on?'#f4b393':'none');m.r.setAttribute('stroke',on?'#f4b393':'#ffffff2a');m.x.setAttribute('fill',on?'#2a1206':'#f3effc')});
+  go.setAttribute('transform',t>4.6&&t<4.9?`translate(${W/2},686) scale(.95) translate(${-W/2},-686)`:'');
+  /* 2 */
+  moon.setAttribute('transform',`translate(${W/2},300) rotate(${t*40})`);wdots.forEach((d,i)=>d.setAttribute('cy',492-Math.max(0,Math.sin(t*7-i))*8));
+  /* 3 */
+  let done=0;thumbs.forEach((th,i)=>{const k=ez(seg(t,9+i*1,9.9+i*1));th.cr.setAttribute('y',th.y);th.cr.setAttribute('height',214*k);th.br.setAttribute('y',th.y+214*k-2);op(th.br,k>0&&k<1?1:0);if(k>=1)done++});
+  pnt.textContent=done<4?`Painting page ${Math.min(4,done+1)} of 4`:'All 4 pages painted';prog.setAttribute('width',(W-48)*seg(t,9,12.9));
+  if(si===2)$('cl').textContent=`POST /dreams/:id/pages/${Math.min(4,done+1)}/image → FLUX.1 schnell`;
+  /* 4 */
+  const turn=ez(seg(t,16,16.6));pg.forEach((p,i)=>{const z=1+.08*seg(t,13.5+i*2.5,16+i*2.5);p.g.setAttribute('transform',`translate(${(i-turn)*W},0)`);p.u.setAttribute('transform',`translate(${W/2},${H/2}) scale(${z}) translate(${-W/2},${-H/2})`)});
+  const pi=t<16.3?0:1,base=pi?16.6:13.8;let m=Math.floor(ST[pi].join('').length*seg(t,base,base+1.5));sl.forEach((e,i)=>{const s=ST[pi][i],k=Math.max(0,Math.min(s.length,m));e.textContent=s.slice(0,k);m-=s.length});
+  sbars.forEach((b,i)=>{const h=6+Math.abs(Math.sin(t*8+i*1.3))*14;b.setAttribute('height',h);b.setAttribute('y',689-h/2)});pdots.forEach((d,i)=>op(d,i===pi?1:.35));
+  /* 5 */
+  jr.forEach((g,i)=>op(g,seg(t,18.3+i*.2,18.6+i*.2)));moons.forEach((g,i)=>op(g,seg(t,18.6+i*.12,18.8+i*.12)));
+  /* callouts */
+  const show=(g,a,b)=>op(g,Math.min(seg(t,a,a+.35),1-seg(t,b-.3,b)));
+  show(C.sp1,.8,5);show(C.sp2,1.6,5);show(C.sp3,2.4,5);show(C.w1,5.3,8.6);show(C.w2,5.9,8.6);show(js,6.4,8.6);show(C.w3,7,8.6);
+  show(C.p1,9,13.5);show(C.p2,9.8,13.5);show(C.p3,10.6,13.5);show(C.b1,13.8,18);show(C.b2,14.5,18);show(C.b3,15.2,18);show(C.j1,18.3,21);show(C.j2,19,21);
+  show(C.x1,21.6,24);show(C.x2,22.2,24);
+  /* share */
+  const sk=ez(seg(t,21.2,22));card.setAttribute('transform',`translate(${lerp(800,1330,sk)},${lerp(450,440,sk)}) rotate(${lerp(0,4,sk)}) scale(${lerp(.4,.82,sk)})`);op(card,t>21.1?1:0);
+  op(sl2,0);
+}
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(playing&&vis){t+=dt;if(t>=T){t=0;cur=-1}render()}requestAnimationFrame(frame)}
+window.djSeek=x=>{t=x;cur=-1;render()};
+render();requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

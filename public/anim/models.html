@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model loading explainer animation</title>
+<meta name="claude:search" content="A looping animated explainer of on-demand machine learning model loading. A 16 GB server fills up as each customer's models load at startup and runs out of memory, then models stay on disk and load only for the request that needs them, so memory stays flat while customers grow. Dark, coral-to-mint agent-console style with scene chips and play controls.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#07090a;--ink:#eef4f1;--mut:#93a19b;--mint:#9ff5c6;--mint2:#3ddc97;--coral:#ff7a59}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:700 clamp(28px,3.6vw,44px)/1.05 "Space Grotesk",Inter,sans-serif;margin:0 0 8px;letter-spacing:-.02em}
+.sub{color:var(--mut);margin:0 0 22px;max-width:62ch}
+.stage{position:relative;border-radius:22px;overflow:hidden;border:1px solid #ffffff17;background:radial-gradient(circle at 50% 40%,#131a16,#07090a 70%);box-shadow:0 40px 80px -40px #3ddc9744}
+.stage svg{display:block;width:100%;height:auto}
+.hud{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 16px;border-top:1px solid #ffffff12;background:#0a0d0ecc}
+.cap{flex:1 1 320px}
+.cap b{display:block;font:600 clamp(16px,1.7vw,20px)/1.3 "Space Grotesk",Inter;margin-bottom:2px}
+.cap code{font:13px "JetBrains Mono",monospace;color:var(--mint)}
+.ctl{display:flex;gap:6px;flex-wrap:wrap}
+.ctl button{min-height:40px;border-radius:999px;border:1px solid #ffffff22;background:#ffffff08;color:var(--mut);font:500 13px Inter;padding:0 13px;cursor:pointer}
+.ctl button.on{background:var(--mint);color:#062014;border-color:var(--mint)}
+.ctl button:focus-visible,#pp:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+#pp{width:44px;height:44px;border-radius:50%;border:0;background:var(--mint);color:#062014;font-size:16px;cursor:pointer;flex:none}
+.bar{height:3px;background:#ffffff10}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--coral),var(--mint2))}
+.note{font-size:13px;color:var(--mut);margin-top:12px}
+svg text{font-family:Inter,sans-serif}
+.mono{font-family:"JetBrains Mono",monospace}
+.hd{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700}
+@media(max-width:640px){.ctl button{padding:0 10px;font-size:12px}}
+</style>
+<script>if(/[?&]embed/.test(location.search)){document.documentElement.classList.add('embed');addEventListener('DOMContentLoaded',()=>{const post=()=>parent.postMessage({animH:Math.ceil(document.body.scrollHeight)+4},'*');new ResizeObserver(post).observe(document.body);post()})}</script>
+<style>.embed body{background:transparent;overflow:hidden}.embed .band{padding:0}.embed .wrap>h1,.embed .wrap>.sub{display:none}</style>
+</head>
+<body>
+<div class="band"><div class="wrap">
+  <h1>Models that load only when needed</h1>
+  <p class="sub">The memory problem I solved for our document AI servers, and how one server went from a few customers to unlimited models, in 24 seconds.</p>
+
+  <div class="stage" id="stage">
+    <svg viewBox="0 0 1600 900" role="img" aria-label="Animated explainer: loading every customer's models at startup fills a 16 GB server and forces upgrades; loading each model only for the request that needs it keeps memory flat as customers grow">
+      <defs><pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#ffffff12"/></pattern></defs>
+      <rect width="1600" height="900" fill="url(#dots)"/>
+
+      <text id="ttl" x="800" y="110" text-anchor="middle" class="hd" font-size="42" fill="#eef4f1"></text>
+      <text id="st" x="800" y="154" text-anchor="middle" font-size="21" fill="#93a19b"></text>
+
+      <!-- server memory (shared) -->
+      <g id="srv">
+        <rect x="170" y="300" width="1260" height="170" rx="22" fill="#0c100e" stroke="#ffffff22" stroke-width="2"/>
+        <text x="200" y="338" class="hd" font-size="22" fill="#eef4f1">Server memory · 16 GB</text>
+        <text id="used" x="1400" y="338" text-anchor="end" class="mono" font-size="18" fill="#93a19b"></text>
+        <rect x="200" y="356" width="1200" height="84" rx="12" fill="#ffffff08"/>
+        <g id="ticks"></g>
+        <g id="mem"></g>
+        <rect id="oom" x="200" y="356" width="1200" height="84" rx="12" fill="none" stroke="#ff7a59" stroke-width="4" opacity="0"/>
+      </g>
+      <g id="oomL" opacity="0"><rect x="560" y="500" width="480" height="64" rx="32" fill="#ff7a5922" stroke="#ff7a59" stroke-width="2"/><text x="800" y="541" text-anchor="middle" class="hd" font-size="24" fill="#ff7a59">Out of memory → upgrade server</text></g>
+
+      <!-- scene 1 / 2 customers row -->
+      <g id="cust"></g>
+
+      <!-- idle insight -->
+      <g id="idle"></g>
+
+      <!-- disk shelf -->
+      <g id="disk">
+        <rect x="170" y="600" width="1260" height="210" rx="22" fill="#0c100e" stroke="#ffffff1a" stroke-width="2"/>
+        <text x="200" y="638" class="hd" font-size="22" fill="#eef4f1">Model store on disk</text>
+        <text id="dcount" x="1400" y="638" text-anchor="end" class="mono" font-size="18" fill="#93a19b"></text>
+        <g id="shelf"></g>
+      </g>
+      <g id="reqs"></g>
+
+      <!-- end stats -->
+      <g id="fin"></g>
+    </svg>
+    <div class="bar"><i id="pr"></i></div>
+    <div class="hud">
+      <button id="pp" aria-label="Pause">❚❚</button>
+      <div class="cap" aria-live="polite"><b id="ct"></b><code id="cl"></code></div>
+      <div class="ctl" id="steps"></div>
+    </div>
+  </div>
+  <p class="note">Sizes follow the real setup: a 16 GB server, 3–4 PyTorch models per customer at about 800–900 MB each. Simplified illustration of the idea.</p>
+</div></div>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg',$=id=>document.getElementById(id);
+const T=24;
+const S=[
+ {n:'The setup',a:0,b:3.6,h:'One server, many customer models',s:'Each customer needs 3–4 PyTorch models of about 800–900 MB',t:'Every customer gets its own document models, each close to a gigabyte.',l:'customer_1.models → header · lines · table · classifier'},
+ {n:'Before',a:3.6,b:9,h:'Before: every model loaded at startup',s:'Memory fills with each new customer',t:'Loading every model at startup filled memory, so new customers meant bigger servers.',l:'startup.load_all() → 16 / 16 GB full · customer_5: out of memory'},
+ {n:'Insight',a:9,b:11.8,h:'Most models sit idle',s:'A request only ever needs one model at a time',t:'The key observation: nearly every loaded model was idle at any moment.',l:'profile(memory) → 1 model active · 13 idle'},
+ {n:'After',a:11.8,b:18.4,h:'After: load on demand, unload when done',s:'Models live on disk until a request needs them',t:'I designed a runtime that loads a model for a request, runs inference, then frees the memory.',l:''},
+ {n:'Scale',a:18.4,b:24,h:'Same server, unlimited models',s:'Customers grow; memory stays flat',t:'One server now hosts any number of customer models, with no upgrade per customer.',l:'server.memory → flat · models_on_disk → growing'}];
+const cl=x=>Math.max(0,Math.min(1,x)),seg=(t,a,b)=>cl((t-a)/(b-a)),ez=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2,lerp=(a,b,k)=>a+(b-a)*k;
+const el=(tag,at,p)=>{const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);p&&p.append(e);return e};
+const txt=(at,s,p)=>{const e=el('text',at,p);e.textContent=s;return e};
+const op=(e,v)=>e.setAttribute('opacity',(+v).toFixed(3));
+const GB=75,X0=200,Y0=356;
+
+/* ticks */
+for(let g=0;g<=16;g+=4){txt({x:X0+g*GB,y:462,'text-anchor':'middle','font-size':13,fill:'#93a19b',class:'mono'},g+' GB',$('ticks'))}
+
+/* customers & their models */
+const COL=['#7cc7ff','#ffb38a','#d6b8ff','#fff09a','#9ff5c6'];
+const KIND=['header','lines','table','classifier'];
+const CU=[[.9,.85,.8,.85],[.9,.85,.85],[.85,.9,.8,.85],[.9,.8,.85,.85],[.85,.9,.85,.8]];
+const mem=$('mem'),cust=$('cust'),blocks=[],cards=[];
+const runtime=el('g',{},mem);el('rect',{x:X0,y:Y0,width:1.5*GB-4,height:84,rx:10,fill:'#3a4440'},runtime);txt({x:X0+54,y:Y0+50,'text-anchor':'middle','font-size':14,fill:'#cfd8d3'},'runtime',runtime);
+let x=X0+1.5*GB;
+CU.forEach((ms,c)=>{const g=el('g',{transform:`translate(${240+c*230},210)`,opacity:0},cust);el('rect',{width:200,height:60,rx:16,fill:'#0c100e',stroke:COL[c],'stroke-width':2},g);
+  txt({x:100,y:28,'text-anchor':'middle','font-size':18,fill:'#eef4f1',class:'hd'},'Customer '+(c+1),g);txt({x:100,y:48,'text-anchor':'middle','font-size':13,fill:'#93a19b',class:'mono'},ms.length+' models · '+ms.reduce((a,b)=>a+b,0).toFixed(1)+' GB',g);cards.push(g);
+  ms.forEach((s,m)=>{const b=el('g',{opacity:0},mem);const w=s*GB-4;el('rect',{width:w,height:84,rx:8,fill:COL[c]},b);txt({x:w/2,y:38,'text-anchor':'middle','font-size':12,fill:'#0b0d0c','font-weight':600},KIND[m],b);txt({x:w/2,y:58,'text-anchor':'middle','font-size':12,fill:'#0b0d0c',class:'mono'},s+'G',b);
+    const zz=txt({x:w/2,y:-8,'text-anchor':'middle','font-size':14,fill:'#93a19b',class:'mono',opacity:0},'idle',b);blocks.push({b,c,m,x,w,zz,s});x+=s*GB})});
+
+/* disk shelf chips */
+const shelf=$('shelf'),chips=[];
+CU.forEach((ms,c)=>ms.forEach((s,m)=>{const i=chips.length;const cx=200+(i%18)*67,cy=660+Math.floor(i/18)*50;const g=el('g',{transform:`translate(${cx},${cy})`},shelf);
+  el('rect',{width:60,height:40,rx:8,fill:COL[c],opacity:.85},g);txt({x:30,y:25,'text-anchor':'middle','font-size':11,fill:'#0b0d0c','font-weight':600},'C'+(c+1)+'·'+KIND[m].slice(0,3),g);chips.push({g,c,m,cx,cy,s})}));
+const extra=[];for(let i=0;i<90;i++){const j=chips.length+i;const r=el('rect',{x:200+(j%36)*33.5,y:660+Math.floor(j/36)*24,width:28,height:18,rx:4,fill:COL[i%5],opacity:0},shelf);extra.push(r)}
+
+/* requests (after) */
+const RQ=[[0,0,12.4],[2,1,13.6],[3,0,14.8],[1,2,15.8],[4,3,16.8]];
+const reqs=$('reqs'),rq=[];RQ.forEach(([c,m,a])=>{const ch=chips.find(x=>x.c===c&&x.m===m);const g=el('g',{opacity:0},reqs);
+  el('rect',{width:ch.s*GB-4,height:84,rx:8,fill:COL[c]},g);txt({x:(ch.s*GB-4)/2,y:38,'text-anchor':'middle','font-size':12,fill:'#0b0d0c','font-weight':600},'C'+(c+1)+' '+KIND[m],g);
+  const inf=txt({x:(ch.s*GB-4)/2,y:62,'text-anchor':'middle','font-size':12,fill:'#0b0d0c',class:'mono'},'infer',g);
+  const tag=el('g',{opacity:0},reqs);el('rect',{x:-110,y:-22,width:220,height:44,rx:22,fill:'#0c100e',stroke:COL[c]},tag);txt({'text-anchor':'middle',y:6,'font-size':15,fill:'#eef4f1',class:'mono'},`request → C${c+1} ${KIND[m]}`,tag);
+  rq.push({g,ch,a,inf,tag,c,m})});
+
+/* idle chart */
+const idle=$('idle');
+/* final stats */
+const fin=$('fin'),fs=[];[['Unlimited','models per server'],['0','hardware upgrades per new customer'],['Flat','memory as customers grow']].forEach(([a,b],i)=>{const g=el('g',{transform:`translate(${300+i*400},560)`,opacity:0},fin);
+  txt({'text-anchor':'middle','font-size':56,class:'hd',fill:i?'#eef4f1':'#9ff5c6'},a,g);txt({'text-anchor':'middle',y:36,'font-size':18,fill:'#93a19b'},b,g);fs.push(g)});
+
+/* hud */
+const steps=$('steps');steps.innerHTML=S.map((s,i)=>`<button data-i="${i}">${s.n}</button>`).join('');const sb=[...steps.children];
+let t=0,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,last=performance.now(),vis=true,cur=-1;
+if(!playing){t=S[3].a+1.2;$('pp').textContent='▶';$('pp').setAttribute('aria-label','Play')}
+steps.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;t=S[+b.dataset.i].a+.01;render()});
+$('pp').addEventListener('click',()=>{playing=!playing;$('pp').textContent=playing?'❚❚':'▶';$('pp').setAttribute('aria-label',playing?'Pause':'Play');last=performance.now()});
+const vio=new IntersectionObserver(es=>{vis=es[0].isIntersecting});vio.observe($('stage'));
+
+function render(){
+  const si=Math.max(0,S.findIndex(s=>t>=s.a&&t<s.b)),s=S[si];
+  if(si!==cur){cur=si;sb.forEach((b,i)=>b.classList.toggle('on',i===si));$('ct').textContent=s.t;$('ttl').textContent=s.h;$('st').textContent=s.s}
+  $('pr').style.width=(t/T*100)+'%';
+  const before=t<11.8,after=!before;
+  /* customers row */
+  cards.forEach((g,c)=>{const a=c===0?.3:3.8+(c-1)*1;op(g,before?seg(t,a,a+.3):0)});
+  /* blocks before */
+  let used=1.5,oom=false;
+  blocks.forEach(B=>{let k=0;if(B.c===0)k=seg(t,.8+B.m*.35,1.1+B.m*.35);else k=seg(t,4.1+(B.c-1)+B.m*.18,4.35+(B.c-1)+B.m*.18);
+    if(!before)k=0;const over=B.x+B.w>X0+16*GB;if(over&&k>0)oom=true;
+    const kk=over?Math.min(k,1):k;B.b.setAttribute('transform',`translate(${B.x},${lerp(Y0-120,Y0,ez(kk))})`);op(B.b,over?kk*(.6+.4*Math.abs(Math.sin(t*8))):kk);
+    if(k>=1&&!over)used+=B.s;
+    const isIdle=t>9.3&&!(B.c===2&&B.m===1);op(B.zz,isIdle&&k>=1?1:0);if(t>9.3&&k>=1&&!over)B.b.setAttribute('opacity',(B.c===2&&B.m===1)?1:.35)});
+  op($('oom'),oom&&before&&t<9?.5+.5*Math.abs(Math.sin(t*6)):0);op($('oomL'),oom&&before&&t<9?1:0);
+  /* disk + requests after */
+  op($('disk'),seg(t,11.8,12.2));
+  let inMem=0;const slot=[X0+1.5*GB,X0+2.5*GB+10];
+  rq.forEach((r,i)=>{const a=r.a,up=ez(seg(t,a,a+.45)),down=ez(seg(t,a+1.05,a+1.5));const live=after&&t>=a&&t<a+1.5;
+    const sx=slot[i%2],sy=Y0;const k=up*(1-down);
+    r.g.setAttribute('transform',`translate(${lerp(r.ch.cx,sx,k)},${lerp(r.ch.cy,sy,k)}) scale(${lerp(.7,1,k)})`);op(r.g,live?1:0);
+    r.inf.textContent=up>=1&&down<=0?(Math.floor(t*6)%2?'infer ●':'infer ○'):(down>0?'unload':'load');
+    r.tag.setAttribute('transform',`translate(${sx+70},${270})`);op(r.tag,live&&down<=0?1:0);
+    op(r.ch.g,live?.25:1);if(live&&up>.5&&down<.5)inMem+=r.ch.s});
+  if(after){used=1.5+inMem}
+  $('used').textContent=`used ${used.toFixed(1)} / 16 GB`;$('used').setAttribute('fill',used>15.5?'#ff7a59':(after?'#9ff5c6':'#93a19b'));
+  const lr=rq.filter(r=>t>=r.a&&t<r.a+1.5).pop();
+  $('cl').textContent=si===3?(lr?`load(C${lr.c+1}.${KIND[lr.m]}) → infer → unload · memory ${used.toFixed(1)} GB`:'idle · memory 1.5 GB'):s.l;
+  /* scale */
+  const gk=seg(t,18.6,21.6);extra.forEach((r,i)=>op(r,i<gk*extra.length?.85:0));
+  chips.forEach(c=>{if(t>18.4){const j=chips.indexOf(c);c.g.setAttribute('transform',`translate(${200+(j%36)*33.5},${660+Math.floor(j/36)*24}) scale(.5)`)}else c.g.setAttribute('transform',`translate(${c.cx},${c.cy})`)});
+  $('dcount').textContent=t>18.4?`${chips.length+Math.floor(gk*extra.length)} models · growing`:`${chips.length} models`;
+  op($('oomL'),before&&oom&&t<9?1:0);
+  fs.forEach((g,i)=>op(g,seg(t,21.8+i*.45,22.2+i*.45)));op($('disk'),after?(t>21.6?1-seg(t,21.6,21.9):seg(t,11.8,12.2)):0);
+}
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(playing&&vis){t+=dt;if(t>=T){t=0;cur=-1}render()}requestAnimationFrame(frame)}
+window.mlSeek=x=>{t=x;cur=-1;render()};
+render();requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

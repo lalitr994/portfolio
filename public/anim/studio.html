@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Studio explainer animation</title>
+<meta name="claude:search" content="A looping animated explainer of a no-code AI agent builder. A user describes an agent in plain English, the agent assembles from trigger, knowledge, tools, guardrails and reasoning blocks, runs a test with a visible reasoning trace, deploys to chat channels and scales to many business agents. Dark, warm-orange agent-console style with scene chips and play controls.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#07090a;--ink:#eef4f1;--mut:#93a19b;--acc:#ffb38a;--mint2:#3ddc97}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:700 clamp(28px,3.6vw,44px)/1.05 "Space Grotesk",Inter,sans-serif;margin:0 0 8px;letter-spacing:-.02em}
+.sub{color:var(--mut);margin:0 0 22px;max-width:62ch}
+.stage{position:relative;border-radius:22px;overflow:hidden;border:1px solid #ffffff17;background:radial-gradient(circle at 50% 40%,#22150f,#07090a 70%);box-shadow:0 40px 80px -40px #ffb38a44}
+.stage svg{display:block;width:100%;height:auto}
+.hud{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 16px;border-top:1px solid #ffffff12;background:#0a0d0ecc}
+.cap{flex:1 1 320px}
+.cap b{display:block;font:600 clamp(16px,1.7vw,20px)/1.3 "Space Grotesk",Inter;margin-bottom:2px}
+.cap code{font:13px "JetBrains Mono",monospace;color:var(--acc)}
+.ctl{display:flex;gap:6px;flex-wrap:wrap}
+.ctl button{min-height:40px;border-radius:999px;border:1px solid #ffffff22;background:#ffffff08;color:var(--mut);font:500 13px Inter;padding:0 13px;cursor:pointer}
+.ctl button.on{background:var(--acc);color:#2a1206;border-color:var(--acc)}
+.ctl button:focus-visible,#pp:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#pp{width:44px;height:44px;border-radius:50%;border:0;background:var(--acc);color:#2a1206;font-size:16px;cursor:pointer;flex:none}
+.bar{height:3px;background:#ffffff10}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--mint2))}
+.note{font-size:13px;color:var(--mut);margin-top:12px}
+svg text{font-family:Inter,sans-serif}
+.mono{font-family:"JetBrains Mono",monospace}
+.hd{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700}
+@media(max-width:640px){.ctl button{padding:0 10px;font-size:12px}}
+</style>
+<script>if(/[?&]embed/.test(location.search)){document.documentElement.classList.add('embed');addEventListener('DOMContentLoaded',()=>{const post=()=>parent.postMessage({animH:Math.ceil(document.body.scrollHeight)+4},'*');new ResizeObserver(post).observe(document.body);post()})}</script>
+<style>.embed body{background:transparent;overflow:hidden}.embed .band{padding:0}.embed .wrap>h1,.embed .wrap>.sub{display:none}</style>
+</head>
+<body>
+<div class="band"><div class="wrap">
+  <h1>Kanverse Agent Studio: describe it, deploy it</h1>
+  <p class="sub">How business users build enterprise AI agents in plain English on the platform my team builds, in 26 seconds.</p>
+
+  <div class="stage" id="stage">
+    <svg viewBox="0 0 1600 900" role="img" aria-label="Animated explainer: a user describes a vendor onboarding agent, the agent assembles from blocks, runs a test with a reasoning trace, deploys to Teams, Google Chat, Slack and its own UI, and joins other business agents">
+      <defs>
+        <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#ffffff12"/></pattern>
+        <radialGradient id="glow"><stop offset="0" stop-color="#ffb38a" stop-opacity=".42"/><stop offset="1" stop-color="#ffb38a" stop-opacity="0"/></radialGradient>
+        <g id="bot"><rect x="-22" y="-18" width="44" height="36" rx="10" fill="currentColor"/><circle cx="-8" cy="-1" r="4.5" fill="#07090a"/><circle cx="8" cy="-1" r="4.5" fill="#07090a"/><line x1="0" y1="-18" x2="0" y2="-28" stroke="currentColor" stroke-width="3"/><circle cx="0" cy="-30" r="4" fill="currentColor"/></g>
+      </defs>
+      <rect width="1600" height="900" fill="url(#dots)"/>
+
+      <!-- 1 old way -->
+      <g id="g1">
+        <text x="800" y="130" text-anchor="middle" class="hd" font-size="44" fill="#eef4f1">Every new automation was a project</text>
+        <text x="800" y="174" text-anchor="middle" font-size="22" fill="#93a19b">Requirements, custom code and sprint after sprint</text>
+        <g transform="translate(200,300)"><rect width="380" height="200" rx="18" fill="#0f0d0b" stroke="#ffffff22"/><text x="26" y="48" class="mono" font-size="15" fill="#93a19b">REQ-482</text><text x="26" y="92" class="hd" font-size="24" fill="#eef4f1">Automate vendor</text><text x="26" y="122" class="hd" font-size="24" fill="#eef4f1">onboarding</text><rect x="26" y="146" width="120" height="30" rx="15" fill="#ff7a5922" stroke="#ff7a59"/><text x="86" y="166" text-anchor="middle" font-size="14" fill="#ff7a59">backlog</text></g>
+        <g id="code"></g>
+        <g id="sprints"></g>
+      </g>
+
+      <!-- 2 describe -->
+      <g id="g2">
+        <rect x="200" y="150" width="1200" height="600" rx="26" fill="#0f0d0b" stroke="#ffffff22"/>
+        <circle cx="240" cy="190" r="8" fill="#ff5f57"/><circle cx="266" cy="190" r="8" fill="#febc2e"/><circle cx="292" cy="190" r="8" fill="#28c840"/>
+        <text x="800" y="196" text-anchor="middle" font-size="18" fill="#93a19b">Agent Studio · New agent</text>
+        <text x="260" y="290" class="hd" font-size="40" fill="#eef4f1">What should your agent do?</text>
+        <rect x="260" y="330" width="1080" height="250" rx="18" fill="#17120f" stroke="#ffb38a" stroke-width="2"/>
+        <g id="prompt" class="mono" font-size="24" fill="#eef4f1"></g>
+        <rect id="caret" width="3" height="28" fill="#ffb38a"/>
+        <g id="btn"><rect x="1040" y="620" width="300" height="70" rx="35" fill="#ffb38a"/><text x="1190" y="664" text-anchor="middle" class="hd" font-size="24" fill="#2a1206">Build with AI  →</text></g>
+      </g>
+
+      <!-- 3 assemble -->
+      <g id="g3">
+        <text x="800" y="110" text-anchor="middle" class="hd" font-size="38" fill="#eef4f1">The agent assembles itself</text>
+        <circle cx="800" cy="480" r="220" fill="url(#glow)"/>
+        <g id="wires"></g>
+        <g transform="translate(800,480)"><circle r="96" fill="#1a120d" stroke="#ffb38a" stroke-width="3"/><use href="#bot" color="#ffb38a" transform="translate(0,-10) scale(1.5)"/><text y="52" text-anchor="middle" font-size="17" fill="#eef4f1">Vendor onboarding</text></g>
+        <g id="blocks"></g>
+      </g>
+
+      <!-- 4 test -->
+      <g id="g4">
+        <text x="800" y="110" text-anchor="middle" class="hd" font-size="38" fill="#eef4f1">Test run, with every step visible</text>
+        <g transform="translate(150,190)"><rect width="460" height="560" rx="20" fill="#f4f7f5"/><rect width="460" height="64" rx="20" fill="#e3e9e6"/><rect y="40" width="460" height="24" fill="#e3e9e6"/>
+          <text x="24" y="40" font-size="17" fill="#14201b" font-weight="600">New email · vendors@northwind.com</text>
+          <text x="24" y="110" font-size="17" fill="#4a5652">From: accounts@acmesupply.com</text>
+          <text x="24" y="140" font-size="17" fill="#4a5652">Subject: Supplier registration</text>
+          <g font-size="17" fill="#14201b"><text x="24" y="196">Hi, please register us as a supplier.</text><text x="24" y="236">Company: Acme Industrial Supply</text><text x="24" y="266">Tax ID: 74-2913384</text><text x="24" y="296">Bank: First Harbor · ****4821</text></g>
+          <rect x="24" y="340" width="190" height="54" rx="10" fill="#e3e9e6"/><text x="44" y="374" font-size="16" fill="#14201b">W-9.pdf</text>
+          <rect x="230" y="340" width="206" height="54" rx="10" fill="#e3e9e6"/><text x="250" y="374" font-size="16" fill="#14201b">bank_letter.pdf</text>
+        </g>
+        <g transform="translate(660,190)"><rect width="790" height="560" rx="20" fill="#0f0d0b" stroke="#ffffff22"/><text x="28" y="46" class="hd" font-size="22" fill="#eef4f1">Reasoning trace</text><text x="762" y="46" text-anchor="end" class="mono" font-size="14" fill="#93a19b">ReAct</text><g id="trace"></g></g>
+      </g>
+
+      <!-- 5 deploy -->
+      <g id="g5">
+        <text x="800" y="110" text-anchor="middle" class="hd" font-size="38" fill="#eef4f1">Deploy where people already work</text>
+        <g transform="translate(800,280)"><circle r="110" fill="url(#glow)"/><circle r="74" fill="#1a120d" stroke="#ffb38a" stroke-width="3"/><use href="#bot" color="#ffb38a" transform="scale(1.3)"/></g>
+        <g id="ch"></g>
+      </g>
+
+      <!-- 6 scale -->
+      <g id="g6">
+        <g id="agents"></g>
+        <g id="st6"></g>
+      </g>
+    </svg>
+    <div class="bar"><i id="pr"></i></div>
+    <div class="hud">
+      <button id="pp" aria-label="Pause">❚❚</button>
+      <div class="cap" aria-live="polite"><b id="ct"></b><code id="cl"></code></div>
+      <div class="ctl" id="steps"></div>
+    </div>
+  </div>
+  <p class="note">Company, email, tax ID and bank details are fictional. Channels and agent types are those the platform supports.</p>
+</div></div>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg',$=id=>document.getElementById(id);
+const T=26;
+const S=[
+ {n:'Old way',a:0,b:3.4,t:'Every new automation used to mean a custom engineering project.',l:'> backlog: REQ-482 · est. 3 sprints'},
+ {n:'Describe',a:3.4,b:7.6,t:'A business user simply describes the agent they need.',l:'studio.build_with_ai(prompt) → generating agent spec'},
+ {n:'Assemble',a:7.6,b:12.8,t:'Studio assembles trigger, knowledge, MCP tools, guardrails and reasoning. No hardcoding.',l:'agent.config → 5 blocks · tools via MCP · guardrails on'},
+ {n:'Test',a:12.8,b:17,t:'A test run shows every thought, tool call and result.',l:'agent.test(sample_email) → ✓ supplier drafted · approval requested'},
+ {n:'Deploy',a:17,b:20.6,t:'One click deploys it to Teams, Google Chat, Slack or the Studio UI.',l:'agent.deploy(["teams","gchat","slack","studio_ui"]) → live'},
+ {n:'Scale',a:20.6,b:26,t:'The same platform runs agents across finance operations.',l:'studio.agents → vendor_onboarding · ap · sales_orders · close'}];
+const cl=x=>Math.max(0,Math.min(1,x)),seg=(t,a,b)=>cl((t-a)/(b-a)),ez=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2,lerp=(a,b,k)=>a+(b-a)*k;
+const el=(tag,at,p)=>{const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);p&&p.append(e);return e};
+const txt=(at,s,p)=>{const e=el('text',at,p);e.textContent=s;return e};
+const op=(e,v)=>e.setAttribute('opacity',(+v).toFixed(3));
+
+/* 1 code + sprints */
+const code=$('code'),cds=[];for(let i=0;i<9;i++){const r=el('rect',{x:660,y:300+i*24,height:12,rx:6,width:[260,180,320,140,280,220,300,160,240][i],fill:['#ffb38a','#7cc7ff','#93a19b'][i%3],opacity:0},code);cds.push(r)}
+txt({x:660,y:540,'font-size':18,fill:'#93a19b'},'custom integration code',code);
+const sprints=$('sprints'),sp=[];for(let i=0;i<4;i++){const g=el('g',{transform:`translate(${1060},${300+i*64})`,opacity:0},sprints);el('rect',{width:340,height:50,rx:12,fill:'#0f0d0b',stroke:'#ff7a5966'},g);txt({x:20,y:32,'font-size':18,fill:'#eef4f1'},`Sprint ${i+1}`,g);txt({x:320,y:32,'text-anchor':'end','font-size':15,fill:'#ff7a59',class:'mono'},i<3?'in progress':'…',g);sp.push(g)}
+
+/* 2 prompt */
+const P=['Create an agent that onboards new vendors','from email: verify their tax ID and bank','details, then create them in Oracle Fusion.','Ask a person before saving bank details.'];
+const pr=$('prompt'),pl=P.map((s,i)=>txt({x:290,y:390+i*44},'',pr));const total=P.join('').length;
+
+/* 3 blocks */
+const BL=[['Trigger','New email · vendors@',330,300],['Knowledge','Vendor policy · RAG',330,480],['Reasoning','ReAct planning loop',330,660],['Tools via MCP','Tax ID · Bank check · Oracle Fusion',1270,330],['Guardrails','Human approval for bank details',1270,560]];
+const blocks=$('blocks'),wires=$('wires'),bk=[];
+BL.forEach(([n,d,x,y],i)=>{const w=el('path',{d:`M${x<800?x+190:x-190} ${y}C${(x+800)/2} ${y} ${(x+800)/2} 480 ${x<800?704:896} 480`,stroke:'#ffb38a','stroke-width':2.5,fill:'none'},wires);
+  const g=el('g',{},blocks);el('rect',{x:-190,y:-58,width:380,height:116,rx:20,fill:'#17120f',stroke:'#ffb38a','stroke-width':2},g);
+  txt({x:-162,y:-12,'font-size':24,class:'hd',fill:'#eef4f1'},n,g);txt({x:-162,y:22,'font-size':16,fill:'#93a19b'},d,g);bk.push({g,w,x,y})});
+
+/* 4 trace */
+const TR=[['Thought','New supplier. Verify tax ID and bank first.','#93a19b'],['Action','tax_id.verify("74-2913384")','#ffb38a'],['Result','valid · matches company name ✓','#3ddc97'],['Action','bank.validate(account ****4821)','#ffb38a'],['Result','account verified ✓','#3ddc97'],['Action','oracle_fusion.create_supplier(draft)','#ffb38a'],['Guardrail','bank details → approval sent to AP manager','#7cc7ff'],['Done','Supplier drafted · waiting for approval','#3ddc97']];
+const trace=$('trace'),trs=[];TR.forEach(([k,v,c],i)=>{const g=el('g',{transform:`translate(28,${100+i*58})`,opacity:0},trace);txt({'font-size':15,class:'mono',fill:c,'font-weight':600},k.padEnd(10,' '),g);txt({x:130,'font-size':17,class:'mono',fill:'#dbe4df'},v,g);trs.push(g)});
+
+/* 5 channels */
+const CH=[['Microsoft Teams',320],['Google Chat',640],['Slack',960],['Studio UI',1280]],ch=$('ch'),chs=[];
+CH.forEach(([n,x])=>{const w=el('path',{d:`M800 354C800 460 ${x} 460 ${x} 560`,stroke:'#ffb38a','stroke-width':2.5,fill:'none'},ch);
+  const g=el('g',{transform:`translate(${x},640)`},ch);const r=el('rect',{x:-140,y:-80,width:280,height:160,rx:22,fill:'#0f0d0b',stroke:'#ffffff26','stroke-width':2},g);
+  txt({'text-anchor':'middle',y:-30,'font-size':22,class:'hd',fill:'#eef4f1'},n,g);
+  const b=el('g',{opacity:0},g);el('rect',{x:-118,y:-6,width:236,height:62,rx:14,fill:'#ffb38a22',stroke:'#ffb38a'},b);txt({x:-102,y:20,'font-size':14,fill:'#ffb38a'},'Vendor onboarding agent',b);txt({x:-102,y:42,'font-size':14,fill:'#eef4f1'},'Acme Industrial added ✓',b);chs.push({w,r,b})});
+
+/* 6 agents grid + stats */
+const AG=[['Vendor onboarding','live'],['AP invoice automation','live'],['Sales order processing','live'],['Financial close','live'],['Your next agent','describe it…']];
+const agents=$('agents'),ags=[];AG.forEach(([n,s],i)=>{const x=150+(i%2)*400,y=170+Math.floor(i/2)*190;const g=el('g',{transform:`translate(${x},${y})`,opacity:0},agents);const last=i===4;
+  el('rect',{width:370,height:160,rx:22,fill:last?'none':'#0f0d0b',stroke:last?'#ffb38a':'#ffffff22','stroke-width':2,'stroke-dasharray':last?'8 8':'0'},g);
+  el('use',{href:'#bot',x:52,y:68,color:last?'#93a19b':'#ffb38a'},g);txt({x:96,y:64,'font-size':21,class:'hd',fill:'#eef4f1'},n,g);
+  txt({x:96,y:98,'font-size':15,class:'mono',fill:last?'#93a19b':'#3ddc97'},last?s:'● '+s,g);ags.push(g)});
+const st6=$('st6'),sts=[];[['No code','agents built by describing them'],['5–8','engineers I lead on this platform'],['4','channels: Teams, Google Chat, Slack, Studio UI']].forEach(([a,b],i)=>{const g=el('g',{transform:`translate(1010,${250+i*170})`,opacity:0},st6);
+  txt({'font-size':64,class:'hd',fill:i?'#eef4f1':'#ffb38a'},a,g);txt({y:40,'font-size':19,fill:'#93a19b'},b,g);sts.push(g)});
+
+/* hud */
+const steps=$('steps');steps.innerHTML=S.map((s,i)=>`<button data-i="${i}">${s.n}</button>`).join('');const sb=[...steps.children];
+let t=0,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,last=performance.now(),vis=true,cur=-1;
+if(!playing){t=S[2].a+4.5;$('pp').textContent='▶';$('pp').setAttribute('aria-label','Play')}
+steps.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;t=S[+b.dataset.i].a+.01;render()});
+$('pp').addEventListener('click',()=>{playing=!playing;$('pp').textContent=playing?'❚❚':'▶';$('pp').setAttribute('aria-label',playing?'Pause':'Play');last=performance.now()});
+const vio=new IntersectionObserver(es=>{vis=es[0].isIntersecting});vio.observe($('stage'));
+const fade=(a,b)=>Math.min(seg(t,a-.01,a+.45),1-seg(t,b-.45,b));
+const dash=(p,k)=>{const L=p.getTotalLength();p.setAttribute('stroke-dasharray',L);p.setAttribute('stroke-dashoffset',(L*(1-k)).toFixed(1))};
+
+function render(){
+  const si=Math.max(0,S.findIndex(s=>t>=s.a&&t<s.b));
+  S.forEach((s,i)=>{const o=fade(s.a,s.b),g=$('g'+(i+1));op(g,o);g.style.display=o<=0?'none':''});
+  if(si!==cur){cur=si;sb.forEach((b,i)=>b.classList.toggle('on',i===si));$('ct').textContent=S[si].t;$('cl').textContent=S[si].l}
+  $('pr').style.width=(t/T*100)+'%';
+  /* 1 */
+  cds.forEach((r,i)=>op(r,seg(t,.3+i*.15,.5+i*.15)));sp.forEach((g,i)=>op(g,seg(t,1+i*.45,1.3+i*.45)));
+  /* 2 */
+  let n=Math.floor(total*seg(t,3.8,6.6));let lx=290,ly=390;
+  pl.forEach((e,i)=>{const s=P[i],k=Math.max(0,Math.min(s.length,n));e.textContent=s.slice(0,k);if(n>0&&k>0){lx=290+k*14.4;ly=390+i*44}n-=s.length});
+  $('caret').setAttribute('x',lx+2);$('caret').setAttribute('y',ly-22);op($('caret'),Math.floor(t*3)%2?1:.2);
+  const pressed=t>6.9;$('btn').setAttribute('transform',pressed?'translate(1190,655) scale(.95) translate(-1190,-655)':'');op($('btn'),t>6.6?1:.35);
+  /* 3 */
+  bk.forEach((b,i)=>{const k=ez(seg(t,8+i*.45,8.8+i*.45));b.g.setAttribute('transform',`translate(${lerp(800,b.x,k)},${lerp(160,b.y,k)}) scale(${lerp(.4,1,k)})`);op(b.g,k);dash(b.w,ez(seg(t,8.6+i*.45,9.1+i*.45)))});
+  /* 4 */
+  trs.forEach((g,i)=>op(g,seg(t,13.3+i*.42,13.55+i*.42)));
+  /* 5 */
+  chs.forEach((c,i)=>{const k=ez(seg(t,17.4+i*.3,17.9+i*.3));dash(c.w,k);const on=k>=1;c.r.setAttribute('stroke',on?'#ffb38a':'#ffffff26');op(c.b,seg(t,18.2+i*.35,18.5+i*.35))});
+  /* 6 */
+  ags.forEach((g,i)=>op(g,seg(t,20.9+i*.3,21.3+i*.3)));sts.forEach((g,i)=>op(g,seg(t,22.6+i*.5,23+i*.5)));
+}
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(playing&&vis){t+=dt;if(t>=T){t=0;cur=-1}render()}requestAnimationFrame(frame)}
+window.asSeek=x=>{t=x;cur=-1;render()};
+render();requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

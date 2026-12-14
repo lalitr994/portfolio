@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IDP explainer animation</title>
+<meta name="claude:search" content="A looping animated explainer of intelligent document processing. Invoices arrive, a layered AI stack scans and extracts fields, PO invoices get a three-way match and non-PO invoices get GL codes, people approve, and the data posts into an ERP. Dark, neon-mint, agent-console style with scene chips and play controls.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#07090a;--card:#0d1112;--line:#1f2628;--ink:#eef4f1;--mut:#93a19b;--mint:#9ff5c6;--mint2:#3ddc97;--sky:#7cc7ff;--coral:#ff7a59}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:700 clamp(28px,3.6vw,44px)/1.05 "Space Grotesk",Inter,sans-serif;margin:0 0 8px;letter-spacing:-.02em}
+.sub{color:var(--mut);margin:0 0 22px;max-width:62ch}
+.stage{position:relative;border-radius:22px;overflow:hidden;border:1px solid #ffffff17;background:radial-gradient(circle at 50% 40%,#10201a,#07090a 70%);box-shadow:0 40px 80px -40px #3ddc9744}
+.stage svg{display:block;width:100%;height:auto}
+.hud{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 16px;border-top:1px solid #ffffff12;background:#0a0d0ecc}
+.cap{flex:1 1 320px}
+.cap b{display:block;font:600 clamp(16px,1.7vw,20px)/1.3 "Space Grotesk",Inter;margin-bottom:2px}
+.cap code{font:13px "JetBrains Mono",monospace;color:var(--mint)}
+.ctl{display:flex;gap:6px;flex-wrap:wrap}
+.ctl button{min-height:40px;border-radius:999px;border:1px solid #ffffff22;background:#ffffff08;color:var(--mut);font:500 13px Inter;padding:0 13px;cursor:pointer}
+.ctl button.on{background:var(--mint);color:#062014;border-color:var(--mint)}
+.ctl button:focus-visible,#pp:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+#pp{width:44px;height:44px;border-radius:50%;border:0;background:var(--mint);color:#062014;font-size:16px;cursor:pointer;flex:none}
+.bar{height:3px;background:#ffffff10}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--mint2),var(--sky))}
+.note{font-size:13px;color:var(--mut);margin-top:12px}
+svg text{font-family:Inter,sans-serif}
+.mono{font-family:"JetBrains Mono",monospace}
+.hd{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700}
+@media(max-width:640px){.ctl button{padding:0 10px;font-size:12px}}
+</style>
+<script>if(/[?&]embed/.test(location.search)){document.documentElement.classList.add('embed');addEventListener('DOMContentLoaded',()=>{const post=()=>parent.postMessage({animH:Math.ceil(document.body.scrollHeight)+4},'*');new ResizeObserver(post).observe(document.body);post()})}</script>
+<style>.embed body{background:transparent;overflow:hidden}.embed .band{padding:0}.embed .wrap>h1,.embed .wrap>.sub{display:none}</style>
+</head>
+<body>
+<div class="band"><div class="wrap">
+  <h1>Kanverse IDP: from invoice to ERP</h1>
+  <p class="sub">How an invoice moves through the document AI platform I helped build, in 25 seconds.</p>
+
+  <div class="stage" id="stage">
+    <svg viewBox="0 0 1600 900" id="sv" role="img" aria-label="Animated explainer: invoices are ingested, read by a layered AI stack, matched or GL-coded, approved by people and posted to an ERP">
+      <defs>
+        <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#ffffff12"/></pattern>
+        <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9ff5c6" stop-opacity="0"/><stop offset=".85" stop-color="#9ff5c6" stop-opacity=".35"/><stop offset="1" stop-color="#9ff5c6" stop-opacity="1"/></linearGradient>
+        <radialGradient id="glow"><stop offset="0" stop-color="#3ddc97" stop-opacity=".45"/><stop offset="1" stop-color="#3ddc97" stop-opacity="0"/></radialGradient>
+        <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e6ece9"/></linearGradient>
+        <g id="doc"><rect x="-55" y="-72" width="110" height="144" rx="8" fill="url(#paper)"/><path d="M27-72v24h28" fill="#cfd8d3"/><rect x="-40" y="-44" width="50" height="8" rx="3" fill="#7d8b85"/><rect x="-40" y="-26" width="80" height="5" rx="2" fill="#c3ccc8"/><rect x="-40" y="-16" width="64" height="5" rx="2" fill="#c3ccc8"/><rect x="-40" y="0" width="80" height="34" rx="3" fill="#e2e8e5"/><rect x="6" y="44" width="34" height="9" rx="2" fill="#3ddc97"/></g>
+        <g id="person"><circle cx="0" cy="-18" r="14" fill="currentColor"/><path d="M-26 26c0-22 12-30 26-30s26 8 26 30z" fill="currentColor"/></g>
+      </defs>
+      <rect width="1600" height="900" fill="url(#dots)"/>
+
+      <!-- scene 1: pain -->
+      <g id="g1">
+        <text x="800" y="150" text-anchor="middle" class="hd" font-size="46" fill="#eef4f1">Invoices pile up</text>
+        <text x="800" y="196" text-anchor="middle" font-size="22" fill="#93a19b">Each one read, typed and checked by hand</text>
+        <g id="pile"></g>
+        <g transform="translate(1180,520)"><circle r="78" fill="none" stroke="#ff7a59" stroke-width="6" opacity=".9"/><line id="hand" x1="0" y1="0" x2="0" y2="-56" stroke="#ff7a59" stroke-width="6" stroke-linecap="round"/><line x1="0" y1="0" x2="34" y2="0" stroke="#ff7a59" stroke-width="6" stroke-linecap="round"/><text y="122" text-anchor="middle" font-size="20" fill="#ff7a59">Hours lost every day</text></g>
+        <g transform="translate(330,520)" fill="#ff7a59"><text text-anchor="middle" font-size="20" y="122">Typos and rework</text><g id="errs"></g></g>
+      </g>
+
+      <!-- scene 2: ingest -->
+      <g id="g2">
+        <g id="srcs"></g>
+        <circle cx="900" cy="450" r="210" fill="url(#glow)"/>
+        <g id="ring" transform="translate(900,450)">
+          <circle r="130" fill="none" stroke="#9ff5c6" stroke-width="2" stroke-dasharray="6 10"/>
+          <circle r="98" fill="none" stroke="#7cc7ff" stroke-width="2" stroke-dasharray="40 14" opacity=".7"/>
+        </g>
+        <circle cx="900" cy="450" r="74" fill="#0d1a15" stroke="#9ff5c6" stroke-width="3"/>
+        <text x="900" y="442" text-anchor="middle" class="hd" font-size="24" fill="#9ff5c6">Kanverse</text>
+        <text x="900" y="472" text-anchor="middle" class="hd" font-size="24" fill="#eef4f1">IDP</text>
+        <g id="pk"></g>
+        <text x="1380" y="440" text-anchor="middle" font-size="22" fill="#eef4f1">Sorted by type</text>
+        <text x="1380" y="470" text-anchor="middle" class="mono" font-size="16" fill="#93a19b" id="qn">0 queued</text>
+      </g>
+
+      <!-- scene 3: understand -->
+      <g id="g3">
+        <g id="layers"></g>
+        <g id="inv" transform="translate(590,150)">
+          <rect x="8" y="10" width="420" height="600" rx="14" fill="#000" opacity=".45"/>
+          <rect width="420" height="600" rx="14" fill="url(#paper)"/>
+          <text x="24" y="50" class="hd" font-size="22" fill="#14201b">Acme Industrial Supply</text>
+          <text x="24" y="74" font-size="13" fill="#6b7873">42 Harbor Road, Austin TX</text>
+          <text x="396" y="50" text-anchor="end" class="hd" font-size="26" fill="#14201b">INVOICE</text>
+          <g font-size="14" fill="#4a5652">
+            <text x="250" y="96">Invoice #</text><text x="396" y="96" text-anchor="end" fill="#14201b">INV-20931</text>
+            <text x="250" y="122">Date</text><text x="396" y="122" text-anchor="end" fill="#14201b">04 Nov 2026</text>
+            <text x="250" y="148">PO #</text><text x="396" y="148" text-anchor="end" fill="#14201b">PO-55812</text>
+            <text x="24" y="110" fill="#6b7873">Bill to</text><text x="24" y="132" fill="#14201b">Northwind Foods Inc.</text>
+          </g>
+          <g font-size="13" fill="#14201b">
+            <rect x="24" y="190" width="372" height="28" fill="#e3e9e6"/>
+            <text x="34" y="209" font-weight="600">Item</text><text x="250" y="209" font-weight="600">Qty</text><text x="386" y="209" text-anchor="end" font-weight="600">Amount</text>
+            <text x="34" y="246">Steel brackets</text><text x="250" y="246">400</text><text x="386" y="246" text-anchor="end">$6,400.00</text>
+            <text x="34" y="276">Hex bolts M8</text><text x="250" y="276">2,000</text><text x="386" y="276" text-anchor="end">$2,600.00</text>
+            <text x="34" y="306">Safety gloves</text><text x="250" y="306">300</text><text x="386" y="306" text-anchor="end">$2,555.56</text>
+          </g>
+          <g font-size="14" fill="#4a5652"><text x="250" y="372">Tax</text><text x="396" y="372" text-anchor="end" fill="#14201b">$924.44</text></g>
+          <text x="250" y="412" class="hd" font-size="18" fill="#14201b">Total</text><text x="396" y="412" text-anchor="end" class="hd" font-size="20" fill="#14201b">$12,480.00</text>
+          <rect x="24" y="470" width="372" height="1" fill="#cbd3cf"/>
+          <text x="24" y="500" font-size="12" fill="#8a958f">Payment terms: Net 30 · Bank transfer</text>
+          <g id="boxes"></g>
+          <rect id="bm" x="0" y="0" width="420" height="80" fill="url(#beam)"/>
+        </g>
+        <g id="panel" transform="translate(1100,150)">
+          <rect width="430" height="600" rx="18" fill="#0d1112" stroke="#ffffff1c"/>
+          <text x="24" y="44" class="hd" font-size="22" fill="#eef4f1">Extracted fields</text>
+          <text x="406" y="44" text-anchor="end" class="mono" font-size="13" fill="#93a19b">confidence</text>
+          <g id="rows"></g>
+          <g id="rule" opacity="0"><rect x="24" y="526" width="382" height="50" rx="12" fill="#3ddc9722" stroke="#3ddc97"/><text x="44" y="557" font-size="16" fill="#9ff5c6">✓ Northwind's business rules applied</text></g>
+        </g>
+      </g>
+
+      <!-- scene 4: decide -->
+      <g id="g4">
+        <g transform="translate(250,450)"><use href="#doc"/></g>
+        <path id="p0" d="M310 450H430" stroke="#9ff5c6" stroke-width="3" fill="none"/>
+        <g transform="translate(530,450)"><rect x="-80" y="-80" width="160" height="160" rx="18" transform="rotate(45)" fill="#0d1a15" stroke="#9ff5c6" stroke-width="3"/><text text-anchor="middle" y="-4" font-size="20" fill="#eef4f1">PO on</text><text text-anchor="middle" y="22" font-size="20" fill="#eef4f1">invoice?</text></g>
+        <path id="pY" d="M600 390C680 300 700 250 790 250" stroke="#9ff5c6" stroke-width="3" fill="none"/>
+        <path id="pN" d="M600 510C680 600 700 650 790 650" stroke="#7cc7ff" stroke-width="3" fill="none"/>
+        <text x="690" y="285" font-size="18" fill="#9ff5c6">Yes</text><text x="690" y="630" font-size="18" fill="#7cc7ff">No</text>
+        <g id="yes">
+          <g id="m3"></g>
+          <path id="mline" d="M905 250H1035M1155 250H1285" stroke="#9ff5c6" stroke-width="3" stroke-dasharray="8 8" fill="none"/>
+          <g id="mok" opacity="0"><rect x="830" y="356" width="520" height="56" rx="14" fill="#3ddc9722" stroke="#3ddc97"/><text x="1090" y="391" text-anchor="middle" font-size="19" fill="#9ff5c6">✓ 3-way match: quantity and price agree</text></g>
+        </g>
+        <g id="no">
+          <rect x="800" y="600" width="560" height="110" rx="16" fill="#0d1112" stroke="#7cc7ff"/>
+          <text x="828" y="640" font-size="18" fill="#93a19b">Non-PO invoice → auto GL mapping</text>
+          <text x="828" y="684" class="mono" font-size="22" fill="#7cc7ff" id="gl">GL 6100 · Operating supplies</text>
+        </g>
+      </g>
+
+      <!-- scene 5: approve -->
+      <g id="g5">
+        <text x="800" y="170" text-anchor="middle" class="hd" font-size="40" fill="#eef4f1">Human in the loop</text>
+        <text x="800" y="212" text-anchor="middle" font-size="21" fill="#93a19b">Each customer's own approval chain, fully configurable</text>
+        <path d="M320 470H1290" stroke="#ffffff1a" stroke-width="4"/>
+        <path id="ap" d="M320 470H1290" stroke="#9ff5c6" stroke-width="4" fill="none"/>
+        <g id="chain"></g>
+        <g id="mini"><use href="#doc" transform="scale(.6)"/></g>
+      </g>
+
+      <!-- scene 6: post -->
+      <g id="g6">
+        <g id="tiles"></g>
+        <path id="pp6" stroke="#9ff5c6" stroke-width="3" fill="none"/>
+        <circle id="pkt" r="12" fill="#9ff5c6"/>
+        <g id="stats"></g>
+      </g>
+    </svg>
+    <div class="bar"><i id="pr"></i></div>
+    <div class="hud">
+      <button id="pp" aria-label="Pause">❚❚</button>
+      <div class="cap" aria-live="polite"><b id="ct"></b><code id="cl"></code></div>
+      <div class="ctl" id="steps"></div>
+    </div>
+  </div>
+  <p class="note">Sample invoice, vendor and customer are fictional. ERP names are shown as text, not logos. Numbers are from my resume.</p>
+</div></div>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg',$=id=>document.getElementById(id);
+const T=25;
+const S=[
+ {n:'Pile-up',a:0,b:3.6,t:'Finance teams still key invoices in by hand.',l:'> inbox.unprocessed: growing'},
+ {n:'Ingest',a:3.6,b:6.6,t:'Invoices arrive from email, scanners and supplier portals.',l:'agent.ingest() → classified: invoice'},
+ {n:'Understand',a:6.6,b:12.2,t:'A layered AI stack reads every field, then applies each customer\'s own rules.',l:'extract(INV-20931) → 7 fields · avg confidence 0.99'},
+ {n:'Decide',a:12.2,b:16.4,t:'PO invoices get a 3-way match. Non-PO invoices get GL codes automatically.',l:'match(PO-55812, GRN-7731, INV-20931) → ✓'},
+ {n:'Approve',a:16.4,b:19.6,t:'People stay in control: the customer\'s approval chain signs off.',l:'approval.chain → 3 / 3 approved'},
+ {n:'Post',a:19.6,b:25,t:'Clean, approved data posts straight into the ERP.',l:''}];
+const ERP=['SAP','Oracle Fusion','NetSuite','Sage Intacct','Microsoft Dynamics','Oracle EBS','Salesforce','DELMIAworks','Blackbaud'];
+const cl=(x)=>Math.max(0,Math.min(1,x)),seg=(t,a,b)=>cl((t-a)/(b-a)),ez=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2,lerp=(a,b,k)=>a+(b-a)*k;
+const el=(tag,at,parent)=>{const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);parent&&parent.append(e);return e};
+const txt=(at,s,parent)=>{const e=el('text',at,parent);e.textContent=s;return e};
+
+/* scene 1 pile */
+const pile=$('pile'),cards=[];
+for(let i=0;i<9;i++){const g=el('g',{},pile);el('use',{href:'#doc'},g);cards.push({g,x:800+((i*37)%60-30),y:640-i*26,r:((i*53)%24)-12})}
+const errs=$('errs'),errL=[];
+['$12,840 ≠ $12,480','PO-5581 ?','Duplicate?'].forEach((s,i)=>{errL.push(txt({x:0,y:-40+i*44,'text-anchor':'middle','font-size':20,class:'mono'},s,errs))});
+
+/* scene 2 sources */
+const srcs=$('srcs'),SRC=[['Email inbox',260],['Scanner',450],['Supplier portal',640]];
+SRC.forEach(([n,y])=>{const g=el('g',{transform:`translate(250,${y})`},srcs);el('rect',{x:-130,y:-34,width:260,height:68,rx:34,fill:'#0d1112',stroke:'#ffffff26'},g);txt({'text-anchor':'middle',y:7,'font-size':21,fill:'#eef4f1'},n,g)});
+const pk=$('pk'),pks=[];for(let j=0;j<9;j++){const g=el('g',{},pk);el('use',{href:'#doc',transform:'scale(.42)'},g);pks.push(g)}
+const outs=[];for(let j=0;j<3;j++){const g=el('g',{},pk);el('rect',{x:-70,y:-20,width:140,height:40,rx:10,fill:'#3ddc9722',stroke:'#3ddc97'},g);txt({'text-anchor':'middle',y:7,'font-size':16,fill:'#9ff5c6',class:'mono'},['Invoice','Credit memo','Invoice'][j],g);outs.push(g)}
+
+/* scene 3 layers, boxes, rows */
+const LY=[['OCR','text + positions'],['LayoutLM','layout-aware reading'],['Custom NER','vendor-specific fields'],['Cloud DI cross-check','Azure · Google · LlamaExtract']];
+const layers=$('layers'),lys=[];
+LY.forEach(([a,b],i)=>{const g=el('g',{transform:`translate(70,${210+i*120})`},layers);const r=el('rect',{width:440,height:96,rx:16,fill:'#0d1112',stroke:'#ffffff1f'},g);
+  txt({x:24,y:42,'font-size':22,class:'hd',fill:'#eef4f1'},a,g);txt({x:24,y:72,'font-size':16,fill:'#93a19b'},b,g);const d=el('circle',{cx:405,cy:48,r:9,fill:'#1f2628'},g);lys.push({r,d})});
+txt({x:290,y:180,'text-anchor':'middle','font-size':17,fill:'#93a19b'},'Model stack',layers);
+const F=[['Vendor',20,24,300,58,'Acme Industrial Supply','0.99'],['Invoice #',244,80,160,24,'INV-20931','0.99'],['Date',244,106,160,24,'2026-11-04','0.99'],['PO #',244,132,160,24,'PO-55812','0.98'],['Line items',20,186,382,132,'3 lines','0.97'],['Tax',244,356,160,24,'$924.44','0.99'],['Total',244,392,160,30,'$12,480.00','0.99']];
+const boxes=$('boxes'),rows=$('rows'),bx=[],rw=[];
+F.forEach(([n,x,y,w,h,v,c],i)=>{const g=el('g',{opacity:0},boxes);el('rect',{x,y,width:w,height:h,rx:5,fill:'#3ddc9718',stroke:'#1fa86b','stroke-width':2.5},g);
+  if(h>28){const lw=n.length*8+16;el('rect',{x,y:y-20,width:lw,height:19,rx:4,fill:'#1fa86b'},g);txt({x:x+8,y:y-6,'font-size':12,fill:'#fff','font-weight':600},n,g)}bx.push({g,y:y+h});
+  const r=el('g',{transform:`translate(24,${80+i*60})`,opacity:0},rows);txt({y:18,'font-size':14,fill:'#93a19b'},n,r);txt({y:42,'font-size':18,fill:'#eef4f1',class:'mono'},v,r);
+  el('rect',{x:300,y:24,width:82,height:8,rx:4,fill:'#ffffff12'},r);const cb=el('rect',{x:300,y:24,width:0,height:8,rx:4,fill:'#3ddc97'},r);txt({x:382,y:16,'text-anchor':'end','font-size':13,fill:'#9ff5c6',class:'mono'},c,r);rw.push({r,cb,c:+c})});
+
+/* scene 4 three docs */
+const m3=$('m3');[['Purchase order',850],['Goods receipt',1095],['Invoice',1340]].forEach(([n,x],i)=>{const g=el('g',{transform:`translate(${x},250)`},m3);el('use',{href:'#doc',transform:'scale(.62)'},g);txt({'text-anchor':'middle',y:76,'font-size':16,fill:'#eef4f1'},n,g)});
+$('mline').setAttribute('d','M905 250H1040M1150 250H1285');
+
+/* scene 5 chain */
+const CH=[['AP reviewer',560],['Finance manager',805],['Controller',1050]],chain=$('chain'),cn=[];
+CH.forEach(([n,x])=>{const g=el('g',{transform:`translate(${x},470)`},chain);const c=el('circle',{r:58,fill:'#0d1112',stroke:'#ffffff2a','stroke-width':3},g);
+  const p=el('use',{href:'#person',color:'#93a19b'},g);txt({'text-anchor':'middle',y:104,'font-size':19,fill:'#eef4f1'},n,g);
+  const ok=el('g',{opacity:0,transform:'translate(42,-42)'},g);el('circle',{r:20,fill:'#3ddc97'},ok);txt({'text-anchor':'middle',y:7,'font-size':20,fill:'#062014','font-weight':700},'✓',ok);cn.push({c,p,ok})});
+const pst=el('g',{transform:'translate(1290,470)'},chain);el('rect',{x:-70,y:-36,width:140,height:72,rx:14,fill:'#0d1a15',stroke:'#9ff5c6'},pst);txt({'text-anchor':'middle',y:8,'font-size':20,fill:'#9ff5c6',class:'hd'},'Release',pst);
+
+/* scene 6 tiles + stats */
+const tiles=$('tiles'),tl=[];ERP.forEach((n,i)=>{const x=900+(i%3)*215,y=230+Math.floor(i/3)*150;const g=el('g',{transform:`translate(${x},${y})`},tiles);
+  const r=el('rect',{width:195,height:120,rx:18,fill:'#0d1112',stroke:'#ffffff1f','stroke-width':2},g);const t=txt({x:97.5,y:66,'text-anchor':'middle','font-size':n.length>14?17:21,fill:'#93a19b',class:'hd'},n,g);
+  const ok=txt({x:97.5,y:96,'text-anchor':'middle','font-size':14,fill:'#062014',class:'mono',opacity:0},'✓ posted',g);tl.push({r,t,ok,cx:x+97.5,cy:y+60})});
+txt({x:1222,y:190,'text-anchor':'middle','font-size':20,fill:'#93a19b'},'Works with the ERP the customer already runs',tiles);
+const stats=$('stats'),st=[];[['~99%','extraction accuracy'],['~200K','pages every month'],['40+','enterprise customers']].forEach(([a,b],i)=>{const g=el('g',{transform:`translate(110,${300+i*150})`,opacity:0},stats);
+  txt({'font-size':72,class:'hd',fill:i?'#eef4f1':'#9ff5c6'},a,g);txt({y:36,'font-size':20,fill:'#93a19b'},b,g);st.push(g)});
+
+/* hud */
+const steps=$('steps');steps.innerHTML=S.map((s,i)=>`<button data-i="${i}">${s.n}</button>`).join('');
+const sb=[...steps.children];
+let t=0,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,loop=0,last=performance.now(),vis=true,cur=-1;
+if(!playing){t=S[2].a+4;$('pp').textContent='▶';$('pp').setAttribute('aria-label','Play')}
+steps.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;t=S[+b.dataset.i].a+.01;render()});
+$('pp').addEventListener('click',()=>{playing=!playing;$('pp').textContent=playing?'❚❚':'▶';$('pp').setAttribute('aria-label',playing?'Pause':'Play');last=performance.now()});
+const vio=new IntersectionObserver(es=>{vis=es[0].isIntersecting});vio.observe($('stage'));
+
+function fade(a,b){return Math.min(seg(t,a-.01,a+.45),1-seg(t,b-.45,b))}
+function show(id,o){$(id).setAttribute('opacity',o.toFixed(3));$(id).style.display=o<=0?'none':''}
+
+function render(){
+  let si=S.findIndex(s=>t>=s.a&&t<s.b);if(si<0)si=t<S[0].a?0:S.length-1;
+  S.forEach((s,i)=>show('g'+(i+1),fade(s.a,s.b)));
+  if(si!==cur){cur=si;sb.forEach((b,i)=>b.classList.toggle('on',i===si));$('ct').textContent=S[si].t;
+    $('cl').textContent=si===5?`erp.post("${ERP[loop%ERP.length]}") → ✓ AP invoice created`:S[si].l}
+  $('pr').style.width=(t/T*100)+'%';
+  /* 1 */
+  cards.forEach((c,i)=>{const k=ez(seg(t,i*.28,i*.28+.6));c.g.setAttribute('transform',`translate(${c.x},${lerp(-200,c.y,k)}) rotate(${c.r*k})`)});
+  $('hand').setAttribute('transform',`rotate(${t*140})`);
+  errL.forEach((e,i)=>e.setAttribute('opacity',seg(t,.8+i*.6,1.2+i*.6).toFixed(2)));
+  /* 2 */
+  $('ring').setAttribute('transform',`translate(900,450) rotate(${t*30})`);
+  let q=0;pks.forEach((g,j)=>{const a=3.8+j*.27,k=ez(seg(t,a,a+.9)),sy=SRC[j%3][1];const x=lerp(390,900,k),y=lerp(sy,450,k)-Math.sin(k*Math.PI)*40;
+    g.setAttribute('transform',`translate(${x},${y}) scale(${lerp(1,.3,k)})`);g.setAttribute('opacity',(k>0&&k<1?1:0));if(k>=1)q++});
+  $('qn').textContent=q+' documents in';
+  outs.forEach((g,j)=>{const a=4.6+j*.55,k=ez(seg(t,a,a+.8));g.setAttribute('transform',`translate(${lerp(900,1380,k)},${lerp(450,540+j*52,k)})`);g.setAttribute('opacity',k>0?1:0)});
+  /* 3 */
+  const ik=ez(seg(t,6.6,7.3));$('inv').setAttribute('transform',`translate(590,${lerp(220,150,ik)})`);
+  const by=lerp(-80,600,seg(t,7.3,10.6));$('bm').setAttribute('y',by.toFixed(1));$('bm').setAttribute('opacity',t>7.2&&t<10.8?1:0);
+  bx.forEach((b,i)=>{const on=by+80>=b.y;b.g.setAttribute('opacity',on?1:0);const r=rw[i],rk=ez(seg(t,7.3+(b.y/600)*3.3,7.3+(b.y/600)*3.3+.5));r.r.setAttribute('opacity',rk.toFixed(2));r.cb.setAttribute('width',(82*r.c*rk).toFixed(1))});
+  lys.forEach((l,i)=>{const on=t>7.3+i*.8;l.r.setAttribute('stroke',on?'#3ddc97':'#ffffff1f');l.d.setAttribute('fill',on?'#3ddc97':'#1f2628')});
+  $('rule').setAttribute('opacity',seg(t,10.9,11.3).toFixed(2));
+  /* 4 */
+  const dash=(id,a,b)=>{const p=$(id),L=p.getTotalLength();p.setAttribute('stroke-dasharray',L);p.setAttribute('stroke-dashoffset',(L*(1-ez(seg(t,a,b)))).toFixed(1))};
+  dash('p0',12.4,12.8);dash('pY',12.8,13.3);dash('pN',14.4,14.9);
+  $('m3').setAttribute('opacity',seg(t,13.1,13.5).toFixed(2));$('mline').setAttribute('opacity',seg(t,13.4,13.7).toFixed(2));$('mline').setAttribute('stroke-dashoffset',(-t*40).toFixed(0));
+  $('mok').setAttribute('opacity',seg(t,13.8,14.1).toFixed(2));$('no').setAttribute('opacity',seg(t,14.8,15.2).toFixed(2));
+  /* 5 */
+  const ak=seg(t,16.6,19.2);const ap=$('ap');ap.setAttribute('stroke-dasharray',970);ap.setAttribute('stroke-dashoffset',(970*(1-ak)).toFixed(0));
+  $('mini').setAttribute('transform',`translate(${lerp(320,1290,ez(ak))},${470-110})`);
+  cn.forEach((n,i)=>{const on=lerp(320,1290,ak)>=CH[i][1];n.c.setAttribute('stroke',on?'#3ddc97':'#ffffff2a');n.p.setAttribute('color',on?'#9ff5c6':'#93a19b');n.ok.setAttribute('opacity',on?1:0)});
+  /* 6 */
+  const ti=loop%ERP.length,T6=tl[ti],pk6=ez(seg(t,20.2,21.2));
+  const sx=600,sy=450,cx=(sx+T6.cx)/2,cy=Math.min(sy,T6.cy)-140,d=`M${sx} ${sy}Q${cx} ${cy} ${T6.cx} ${T6.cy}`;$('pp6').setAttribute('d',d);
+  const P=$('pp6'),L=P.getTotalLength();P.setAttribute('stroke-dasharray',L);P.setAttribute('stroke-dashoffset',(L*(1-pk6)).toFixed(1));P.setAttribute('opacity',t<22.4?1:0);
+  const pt=P.getPointAtLength(L*pk6);$('pkt').setAttribute('cx',pt.x);$('pkt').setAttribute('cy',pt.y);$('pkt').setAttribute('opacity',pk6>0&&pk6<1?1:0);
+  tl.forEach((x,i)=>{const hit=i===ti&&pk6>=1;x.r.setAttribute('fill',hit?'#9ff5c6':'#0d1112');x.r.setAttribute('stroke',hit?'#9ff5c6':'#ffffff1f');x.t.setAttribute('fill',hit?'#062014':'#93a19b');x.ok.setAttribute('opacity',hit?1:0)});
+  st.forEach((g,i)=>g.setAttribute('opacity',seg(t,21.6+i*.5,22.1+i*.5).toFixed(2)));
+}
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;
+  if(playing&&vis){t+=dt;if(t>=T){t=0;loop++;cur=-1}render()}
+  requestAnimationFrame(frame)}
+window.idpSeek=x=>{t=x;cur=-1;render()};
+render();requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

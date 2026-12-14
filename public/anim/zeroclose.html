@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZeroClose explainer animation</title>
+<meta name="claude:search" content="A looping animated explainer of agentic month-end financial close. A long close calendar, agents for bank reconciliation, intercompany and accruals working in parallel, proposed entries waiting for human approval, then posting to the ERP and closing the books in two days. Dark, sky-blue and mint agent-console style with scene chips and play controls.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#07090a;--ink:#eef4f1;--mut:#93a19b;--mint:#9ff5c6;--mint2:#3ddc97;--sky:#7cc7ff;--coral:#ff7a59}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:700 clamp(28px,3.6vw,44px)/1.05 "Space Grotesk",Inter,sans-serif;margin:0 0 8px;letter-spacing:-.02em}
+.sub{color:var(--mut);margin:0 0 22px;max-width:62ch}
+.stage{position:relative;border-radius:22px;overflow:hidden;border:1px solid #ffffff17;background:radial-gradient(circle at 50% 40%,#0f1b2a,#07090a 70%);box-shadow:0 40px 80px -40px #7cc7ff44}
+.stage svg{display:block;width:100%;height:auto}
+.hud{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 16px;border-top:1px solid #ffffff12;background:#0a0d0ecc}
+.cap{flex:1 1 320px}
+.cap b{display:block;font:600 clamp(16px,1.7vw,20px)/1.3 "Space Grotesk",Inter;margin-bottom:2px}
+.cap code{font:13px "JetBrains Mono",monospace;color:var(--sky)}
+.ctl{display:flex;gap:6px;flex-wrap:wrap}
+.ctl button{min-height:40px;border-radius:999px;border:1px solid #ffffff22;background:#ffffff08;color:var(--mut);font:500 13px Inter;padding:0 13px;cursor:pointer}
+.ctl button.on{background:var(--sky);color:#04121f;border-color:var(--sky)}
+.ctl button:focus-visible,#pp:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+#pp{width:44px;height:44px;border-radius:50%;border:0;background:var(--sky);color:#04121f;font-size:16px;cursor:pointer;flex:none}
+.bar{height:3px;background:#ffffff10}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sky),var(--mint2))}
+.note{font-size:13px;color:var(--mut);margin-top:12px}
+svg text{font-family:Inter,sans-serif}
+.mono{font-family:"JetBrains Mono",monospace}
+.hd{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700}
+@media(max-width:640px){.ctl button{padding:0 10px;font-size:12px}}
+</style>
+<script>if(/[?&]embed/.test(location.search)){document.documentElement.classList.add('embed');addEventListener('DOMContentLoaded',()=>{const post=()=>parent.postMessage({animH:Math.ceil(document.body.scrollHeight)+4},'*');new ResizeObserver(post).observe(document.body);post()})}</script>
+<style>.embed body{background:transparent;overflow:hidden}.embed .band{padding:0}.embed .wrap>h1,.embed .wrap>.sub{display:none}</style>
+</head>
+<body>
+<div class="band"><div class="wrap">
+  <h1>ZeroClose: month-end close in 1–2 days</h1>
+  <p class="sub">How a team of AI agents runs the financial close, with people approving every posting, in 26 seconds.</p>
+
+  <div class="stage" id="stage">
+    <svg viewBox="0 0 1600 900" role="img" aria-label="Animated explainer: a long manual close, agents reconcile in parallel, entries wait for human approval, then post to the ERP and the books close in two days">
+      <defs>
+        <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#ffffff12"/></pattern>
+        <radialGradient id="glow"><stop offset="0" stop-color="#7cc7ff" stop-opacity=".4"/><stop offset="1" stop-color="#7cc7ff" stop-opacity="0"/></radialGradient>
+        <linearGradient id="lane" x1="0" x2="1"><stop offset="0" stop-color="#7cc7ff"/><stop offset="1" stop-color="#3ddc97"/></linearGradient>
+        <g id="person"><circle cx="0" cy="-18" r="14" fill="currentColor"/><path d="M-26 26c0-22 12-30 26-30s26 8 26 30z" fill="currentColor"/></g>
+        <g id="bot"><rect x="-22" y="-18" width="44" height="36" rx="10" fill="currentColor"/><circle cx="-8" cy="-1" r="4.5" fill="#07090a"/><circle cx="8" cy="-1" r="4.5" fill="#07090a"/><line x1="0" y1="-18" x2="0" y2="-28" stroke="currentColor" stroke-width="3"/><circle cx="0" cy="-30" r="4" fill="currentColor"/></g>
+      </defs>
+      <rect width="1600" height="900" fill="url(#dots)"/>
+
+      <!-- 1 crunch -->
+      <g id="g1">
+        <text x="800" y="130" text-anchor="middle" class="hd" font-size="46" fill="#eef4f1">Month-end close drags on</text>
+        <text x="800" y="174" text-anchor="middle" font-size="22" fill="#93a19b">Spreadsheets, manual matching and late nights</text>
+        <g id="cal"></g>
+        <text id="dayc" x="560" y="770" text-anchor="middle" class="mono" font-size="24" fill="#ff7a59"></text>
+        <g id="todo"></g>
+      </g>
+
+      <!-- 2 connect -->
+      <g id="g2">
+        <circle cx="800" cy="450" r="230" fill="url(#glow)"/>
+        <g id="src"></g>
+        <g id="ring2" transform="translate(800,450)"><circle r="120" fill="none" stroke="#7cc7ff" stroke-width="2" stroke-dasharray="6 10"/></g>
+        <circle cx="800" cy="450" r="82" fill="#0c1826" stroke="#7cc7ff" stroke-width="3"/>
+        <text x="800" y="460" text-anchor="middle" class="hd" font-size="28" fill="#eef4f1">ZeroClose</text>
+        <g id="pk2"></g>
+      </g>
+
+      <!-- 3 agents -->
+      <g id="g3">
+        <g transform="translate(200,450)"><circle r="90" fill="url(#glow)"/><circle r="62" fill="#0c1826" stroke="#7cc7ff" stroke-width="3"/><text text-anchor="middle" y="-6" font-size="17" fill="#eef4f1">Close</text><text text-anchor="middle" y="17" font-size="17" fill="#eef4f1">orchestrator</text></g>
+        <g id="lanes"></g>
+        <g id="exc" opacity="0"><rect x="1150" y="790" width="370" height="54" rx="14" fill="#ff7a5922" stroke="#ff7a59"/><text x="1335" y="824" text-anchor="middle" font-size="18" fill="#ff7a59">⚠ 6 items → exception queue</text></g>
+      </g>
+
+      <!-- 4 proposed -->
+      <g id="g4">
+        <text x="800" y="160" text-anchor="middle" class="hd" font-size="42" fill="#eef4f1">Agents propose the postings</text>
+        <text x="800" y="204" text-anchor="middle" font-size="21" fill="#93a19b">Nothing reaches the ERP without a person's approval</text>
+        <g id="ents"></g>
+      </g>
+
+      <!-- 5 approve -->
+      <g id="g5">
+        <text x="800" y="140" text-anchor="middle" class="hd" font-size="42" fill="#eef4f1">Human in the loop</text>
+        <g id="apv"></g>
+        <rect x="560" y="250" width="480" height="500" rx="22" fill="#0b1118" stroke="#ffffff1f"/>
+        <text x="590" y="296" class="hd" font-size="22" fill="#eef4f1">Approval inbox</text>
+        <g id="chip" opacity="0"><rect x="800" y="270" width="214" height="38" rx="19" fill="#7cc7ff22" stroke="#7cc7ff"/><text x="907" y="295" text-anchor="middle" font-size="15" fill="#7cc7ff">chain is configurable</text></g>
+        <g id="inbox"></g>
+      </g>
+
+      <!-- 6 post + close -->
+      <g id="g6">
+        <g id="cal2"></g>
+        <text id="closed" x="420" y="640" text-anchor="middle" class="hd" font-size="30" fill="#9ff5c6" opacity="0">✓ Books closed · Day 2</text>
+        <g id="gl"><rect x="1080" y="250" width="420" height="400" rx="22" fill="#0b1118" stroke="#7cc7ff" stroke-width="2"/><text x="1290" y="300" text-anchor="middle" class="hd" font-size="24" fill="#eef4f1">Oracle Fusion</text><text x="1290" y="330" text-anchor="middle" font-size="16" fill="#93a19b">General ledger</text><g id="glrows"></g></g>
+        <g id="fly"></g>
+        <g id="big" opacity="0"><text x="800" y="790" text-anchor="middle" class="hd" font-size="64" fill="#eef4f1">Weeks <tspan fill="#7cc7ff">→</tspan> 1–2 days</text></g>
+      </g>
+    </svg>
+    <div class="bar"><i id="pr"></i></div>
+    <div class="hud">
+      <button id="pp" aria-label="Pause">❚❚</button>
+      <div class="cap" aria-live="polite"><b id="ct"></b><code id="cl"></code></div>
+      <div class="ctl" id="steps"></div>
+    </div>
+  </div>
+  <p class="note">Counts, amounts and entity names are illustrative. The 1–2 day close is a real result. ERP shown: Oracle Fusion; ZeroClose connects through MCP.</p>
+</div></div>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg',$=id=>document.getElementById(id);
+const T=26;
+const S=[
+ {n:'The crunch',a:0,b:3.6,t:'Month-end close takes finance teams weeks of manual work.',l:'> close.status: day 12 · still open'},
+ {n:'Connect',a:3.6,b:6.6,t:'ZeroClose connects to the ERP, bank feeds and subledgers through MCP.',l:'mcp.connect(oracle_fusion, bank_feeds, subledgers) → ✓'},
+ {n:'Agents',a:6.6,b:13,t:'Specialised agents reconcile, balance and accrue in parallel, and flag exceptions.',l:'orchestrator.run([bank_rec, intercompany, accruals, flux]) → parallel'},
+ {n:'Propose',a:13,b:16.4,t:'Agents prepare AP invoices, journal entries, receipts and payments.',l:'entries.proposed → 4 · status: awaiting_approval'},
+ {n:'Approve',a:16.4,b:20,t:'People approve through a configurable approval chain before anything posts.',l:'approval.chain(accountant → controller) → ✓'},
+ {n:'Close',a:20,b:26,t:'Approved entries post to the ERP and the books close in 1–2 days.',l:'erp.post(4 entries) → ✓ · close.status: complete · day 2'}];
+const cl=x=>Math.max(0,Math.min(1,x)),seg=(t,a,b)=>cl((t-a)/(b-a)),ez=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2,lerp=(a,b,k)=>a+(b-a)*k;
+const el=(tag,at,p)=>{const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);p&&p.append(e);return e};
+const txt=(at,s,p)=>{const e=el('text',at,p);e.textContent=s;return e};
+const op=(e,v)=>e.setAttribute('opacity',(+v).toFixed(3));
+
+/* 1 calendar + todo */
+const cal=$('cal'),cells=[];
+for(let d=0;d<15;d++){const x=230+(d%5)*134,y=240+Math.floor(d/5)*150;const g=el('g',{transform:`translate(${x},${y})`},cal);
+  const r=el('rect',{width:120,height:134,rx:14,fill:'#0b1118',stroke:'#ffffff1c'},g);txt({x:14,y:32,'font-size':20,class:'hd',fill:'#93a19b'},'Day '+(d+1),g);
+  const bars=[];for(let b=0;b<3;b++)bars.push(el('rect',{x:14,y:52+b*24,width:[86,64,76][b],height:12,rx:6,fill:'#ff7a59',opacity:0},g));cells.push({r,bars})}
+const TD=['Bank reconciliation','Intercompany','Accruals','Variance review','Supporting schedules'],todo=$('todo'),tds=[];
+TD.forEach((n,i)=>{const g=el('g',{transform:`translate(1000,${250+i*96})`,opacity:0},todo);el('rect',{width:440,height:74,rx:14,fill:'#0b1118',stroke:'#ff7a5966'},g);
+  el('rect',{x:20,y:25,width:24,height:24,rx:6,fill:'none',stroke:'#ff7a59','stroke-width':2.5},g);txt({x:62,y:44,'font-size':20,fill:'#eef4f1'},n,g);txt({x:420,y:44,'text-anchor':'end','font-size':15,fill:'#ff7a59',class:'mono'},'manual',g);tds.push(g)});
+
+/* 2 sources */
+const SR=[['Oracle Fusion',300,250],['Bank feeds',300,650],['Subledgers',1300,250],['Spreadsheets',1300,650]],src=$('src'),lines=[],pk2=[];
+SR.forEach(([n,x,y],i)=>{const p=el('path',{d:`M${x+(x<800?120:-120)} ${y}C${(x+800)/2} ${y} ${(x+800)/2} 450 ${x<800?718:882} 450`,stroke:'#7cc7ff','stroke-width':3,fill:'none'},src);lines.push(p);
+  const g=el('g',{transform:`translate(${x},${y})`},src);el('rect',{x:-120,y:-40,width:240,height:80,rx:20,fill:'#0b1118',stroke:'#ffffff2a'},g);txt({'text-anchor':'middle',y:8,'font-size':22,class:'hd',fill:'#eef4f1'},n,g);
+  const m=el('g',{},src);el('rect',{x:-26,y:-14,width:52,height:28,rx:8,fill:'#0c1826',stroke:'#7cc7ff'},m);txt({'text-anchor':'middle',y:6,'font-size':14,fill:'#7cc7ff',class:'mono'},'MCP',m);lines[i].m=m;
+  for(let k=0;k<2;k++)pk2.push({c:el('circle',{r:7,fill:'#9ff5c6'},$('pk2')),p:p,o:k*.5})});
+
+/* 3 lanes */
+const LN=[['Bank reconciliation','matched',1248,1254,' txns',7.0,11.6],['Intercompany','balanced',12,12,' entities',7.3,10.6],['Accruals','proposed',38,38,' accruals',7.6,11.9],['Flux analysis','reviewed',214,214,' accounts',7.9,11.2]];
+const lanes=$('lanes'),lz=[];
+LN.forEach(([n,v,a,b,u,s,e],i)=>{const y=180+i*150;el('path',{d:`M262 450C330 450 330 ${y+50} 400 ${y+50}`,stroke:'#7cc7ff55','stroke-width':2,fill:'none'},lanes);
+  const g=el('g',{transform:`translate(400,${y})`},lanes);el('rect',{width:1120,height:100,rx:18,fill:'#0b1118',stroke:'#ffffff1c'},g);
+  const bot=el('use',{href:'#bot',x:50,y:54,color:'#7cc7ff'},g);txt({x:96,y:46,'font-size':22,class:'hd',fill:'#eef4f1'},n+' agent',g);
+  const lab=txt({x:96,y:76,'font-size':15,fill:'#93a19b',class:'mono'},'',g);
+  el('rect',{x:430,y:40,width:520,height:18,rx:9,fill:'#ffffff0d'},g);const bar=el('rect',{x:430,y:40,width:0,height:18,rx:9,fill:'url(#lane)'},g);
+  const ok=txt({x:1090,y:58,'text-anchor':'end','font-size':26,fill:'#3ddc97',opacity:0},'✓',g);lz.push({lab,bar,ok,v,a,b,u,s,e,bot})});
+
+/* 4 entries */
+const EN=[['AP invoice','Acme Supply','$12,480.00'],['Journal entry','Accrual · utilities','$4,210.00'],['Receipt','Customer 1043','$28,900.00'],['Payment','Vendor 2207','$7,350.00']];
+const ents=$('ents'),ez4=[];
+EN.forEach(([n,w,v],i)=>{const g=el('g',{},ents);el('rect',{x:-150,y:-120,width:300,height:240,rx:20,fill:'#0b1118',stroke:'#7cc7ff88','stroke-width':2},g);
+  txt({x:-124,y:-74,'font-size':24,class:'hd',fill:'#eef4f1'},n,g);txt({x:-124,y:-42,'font-size':16,fill:'#93a19b'},w,g);txt({x:-124,y:16,'font-size':30,class:'mono',fill:'#eef4f1'},v,g);
+  const badge=el('g',{},g);el('rect',{x:-124,y:54,width:248,height:40,rx:20,fill:'#ffb84a22',stroke:'#ffb84a'},badge);txt({x:0,y:80,'text-anchor':'middle','font-size':15,fill:'#ffb84a'},'Awaiting approval',badge);ez4.push(g)});
+
+/* 5 approvers + inbox rows */
+const apv=$('apv'),AP=[['Accountant',330],['Controller',1270]],ap5=[];
+AP.forEach(([n,x])=>{const g=el('g',{transform:`translate(${x},500)`},apv);const c=el('circle',{r:74,fill:'#0b1118',stroke:'#ffffff2a','stroke-width':3},g);const p=el('use',{href:'#person',color:'#93a19b',transform:'scale(1.4)'},g);
+  txt({'text-anchor':'middle',y:120,'font-size':21,fill:'#eef4f1'},n,g);ap5.push({c,p})});
+const inbox=$('inbox'),rows5=[];
+EN.forEach(([n,w,v],i)=>{const g=el('g',{transform:`translate(590,${330+i*98})`},inbox);const r=el('rect',{width:420,height:80,rx:14,fill:'#0f1720',stroke:'#ffffff1c'},g);
+  txt({x:22,y:34,'font-size':19,fill:'#eef4f1'},n,g);txt({x:22,y:60,'font-size':15,fill:'#93a19b',class:'mono'},v,g);
+  const s1=txt({x:300,y:47,'text-anchor':'middle','font-size':22,fill:'#2a333a'},'●',g),s2=txt({x:370,y:47,'text-anchor':'middle','font-size':22,fill:'#2a333a'},'●',g);rows5.push({r,s1,s2})});
+
+/* 6 calendar shrink + GL */
+const cal2=$('cal2'),c2=[];for(let d=0;d<15;d++){const r=el('rect',{width:120,height:134,rx:14,fill:'#0b1118',stroke:'#ffffff1c'},cal2);c2.push(r)}
+const c2lab=[txt({'font-size':22,class:'hd',fill:'#062014','text-anchor':'middle'},'Day 1',cal2),txt({'font-size':22,class:'hd',fill:'#062014','text-anchor':'middle'},'Day 2',cal2)];
+const glrows=$('glrows'),gr=[];EN.forEach(([n,w,v],i)=>{const g=el('g',{transform:`translate(1110,${370+i*64})`,opacity:0},glrows);el('rect',{width:360,height:50,rx:10,fill:'#0f1720'},g);
+  txt({x:18,y:32,'font-size':17,fill:'#eef4f1'},n,g);txt({x:342,y:32,'text-anchor':'end','font-size':16,fill:'#3ddc97',class:'mono'},'posted ✓',g);gr.push(g)});
+const fly=$('fly'),fl=[];EN.forEach(([n])=>{const g=el('g',{},fly);el('rect',{x:-80,y:-24,width:160,height:48,rx:12,fill:'#7cc7ff'},g);txt({'text-anchor':'middle',y:7,'font-size':16,fill:'#04121f','font-weight':600},n,g);fl.push(g)});
+
+/* hud */
+const steps=$('steps');steps.innerHTML=S.map((s,i)=>`<button data-i="${i}">${s.n}</button>`).join('');const sb=[...steps.children];
+let t=0,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,last=performance.now(),vis=true,cur=-1;
+if(!playing){t=S[2].a+5;$('pp').textContent='▶';$('pp').setAttribute('aria-label','Play')}
+steps.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;t=S[+b.dataset.i].a+.01;render()});
+$('pp').addEventListener('click',()=>{playing=!playing;$('pp').textContent=playing?'❚❚':'▶';$('pp').setAttribute('aria-label',playing?'Pause':'Play');last=performance.now()});
+const vio=new IntersectionObserver(es=>{vis=es[0].isIntersecting});vio.observe($('stage'));
+const fade=(a,b)=>Math.min(seg(t,a-.01,a+.45),1-seg(t,b-.45,b));
+const dash=(p,k)=>{const L=p.getTotalLength();p.setAttribute('stroke-dasharray',L);p.setAttribute('stroke-dashoffset',(L*(1-k)).toFixed(1))};
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+
+function render(){
+  const si=Math.max(0,S.findIndex(s=>t>=s.a&&t<s.b));
+  S.forEach((s,i)=>{const o=fade(s.a,s.b),g=$('g'+(i+1));op(g,o);g.style.display=o<=0?'none':''});
+  if(si!==cur){cur=si;sb.forEach((b,i)=>b.classList.toggle('on',i===si));$('ct').textContent=S[si].t;$('cl').textContent=S[si].l}
+  $('pr').style.width=(t/T*100)+'%';
+  /* 1 */
+  const days=Math.floor(lerp(0,12,seg(t,.2,3.2)));
+  cells.forEach((c,d)=>{const on=d<days;c.r.setAttribute('stroke',on?'#ff7a5988':'#ffffff1c');c.bars.forEach((b,j)=>op(b,on&&j<=(d%3)?.85:0))});
+  $('dayc').textContent=days?`Day ${days} · still closing`:'';
+  tds.forEach((g,i)=>op(g,seg(t,.4+i*.35,.8+i*.35)));
+  /* 2 */
+  $('ring2').setAttribute('transform',`translate(800,450) rotate(${t*28})`);
+  lines.forEach((p,i)=>{const k=ez(seg(t,3.9+i*.3,4.6+i*.3));dash(p,k);const pt=p.getPointAtLength(p.getTotalLength()*.5);p.m.setAttribute('transform',`translate(${pt.x},${pt.y})`);op(p.m,k>.55?1:0)});
+  pk2.forEach(q=>{const k=((t-5.2)/1.1+q.o)%1,on=t>5.2;const L=q.p.getTotalLength(),pt=q.p.getPointAtLength(L*Math.max(0,k));q.c.setAttribute('cx',pt.x);q.c.setAttribute('cy',pt.y);op(q.c,on?1:0)});
+  /* 3 */
+  lz.forEach(l=>{const k=ez(seg(t,l.s,l.e));l.bar.setAttribute('width',(520*k).toFixed(1));l.lab.textContent=k>0?`${l.v} ${fmt(l.a*k)} / ${fmt(l.b)}${l.u}`:'waiting…';
+    op(l.ok,k>=1?1:0);l.bot.setAttribute('color',k>=1?'#3ddc97':'#7cc7ff');l.bot.setAttribute('y',(54-(k>0&&k<1?Math.abs(Math.sin(t*9))*5:0)).toFixed(1))});
+  op($('exc'),seg(t,11.7,12.1));
+  /* 4 */
+  ez4.forEach((g,i)=>{const k=ez(seg(t,13.2+i*.25,13.9+i*.25));g.setAttribute('transform',`translate(${260+i*360},${lerp(620,500,k)})`);op(g,k)});
+  /* 5 */
+  op($('chip'),seg(t,16.8,17.1));
+  rows5.forEach((r,i)=>{const a1=17+i*.35,a2=18.3+i*.35,o1=t>a1,o2=t>a2;r.s1.setAttribute('fill',o1?'#3ddc97':'#2a333a');r.s1.textContent=o1?'✓':'●';r.s2.setAttribute('fill',o2?'#3ddc97':'#2a333a');r.s2.textContent=o2?'✓':'●';
+    r.r.setAttribute('stroke',o2?'#3ddc97':'#ffffff1c')});
+  ap5[0].c.setAttribute('stroke',t>17?'#3ddc97':'#ffffff2a');ap5[0].p.setAttribute('color',t>17?'#9ff5c6':'#93a19b');
+  ap5[1].c.setAttribute('stroke',t>18.3?'#3ddc97':'#ffffff2a');ap5[1].p.setAttribute('color',t>18.3?'#9ff5c6':'#93a19b');
+  /* 6 */
+  const sh=ez(seg(t,22.4,23.4));
+  c2.forEach((r,d)=>{const x0=150+(d%5)*134,y0=200+Math.floor(d/5)*150;const keep=d<2;const x1=230+d*150,y1=300;
+    r.setAttribute('x',lerp(x0,keep?x1:x0,sh));r.setAttribute('y',lerp(y0,keep?y1:y0,sh));op(r,keep?1:1-sh);
+    r.setAttribute('fill',keep&&sh>.6?'#9ff5c6':'#0b1118');r.setAttribute('stroke',keep&&sh>.6?'#9ff5c6':'#ffffff1c');r.setAttribute('width',120);r.setAttribute('height',keep?lerp(134,200,sh):134)});
+  c2lab.forEach((x,d)=>{x.setAttribute('x',230+d*150+60);x.setAttribute('y',400+7);op(x,sh>.6?1:0)});
+  op($('closed'),seg(t,23.5,23.9));op($('big'),seg(t,24,24.4));
+  fl.forEach((g,i)=>{const k=ez(seg(t,20.4+i*.4,21.2+i*.4));g.setAttribute('transform',`translate(${lerp(900,1290,k)},${lerp(200+i*30,394+i*64,k)}) scale(${lerp(1,.6,k)})`);op(g,k>0&&k<1?1:0);op(gr[i],k>=1?1:0)});
+}
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(playing&&vis){t+=dt;if(t>=T){t=0;cur=-1}render()}requestAnimationFrame(frame)}
+window.zcSeek=x=>{t=x;cur=-1;render()};
+render();requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
