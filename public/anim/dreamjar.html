@@ -78,7 +78,7 @@ const NS='http://www.w3.org/2000/svg',$=id=>document.getElementById(id);
 const T=24;
 const S=[
  {n:'Speak',a:0,b:5,t:'Hold to talk: the dream appears as you speak. Pick a mood and a picture style.',l:'speech.live() → transcript · fallback: Groq Whisper → Workers AI'},
- {n:'Write',a:5,b:8.6,t:'A Cloudflare Worker asks Llama 3.3 70B to write a 3–4 page story as JSON.',l:'POST /dreams → story.json · 4 pages · softened for comfort'},
+ {n:'Write',a:5,b:8.6,t:'A Cloudflare Worker asks an LLM on Groq to write a 3–4 page story as JSON.',l:'POST /dreams → story.json · 4 pages · softened for comfort'},
  {n:'Paint',a:8.6,b:13.5,t:'Each page is painted in one fixed watercolor style, one request at a time.',l:''},
  {n:'Storybook',a:13.5,b:18,t:'The story plays with slow pans, typewriter text and read-aloud narration.',l:'speechSynthesis.speak(page_1) · auto page turn'},
  {n:'Journal',a:18,b:21,t:'Every dream saves to a private journal with streaks and a mood summary.',l:'supabase: row-level security · private per user'},
@@ -162,7 +162,7 @@ const C={
  sp2:callout(L,80,370,440,'Server fallback','Groq Whisper → Workers AI Whisper'),
  sp3:callout(L,80,490,440,'Bot protection','Cloudflare Turnstile'),
  w1:callout(R,1080,200,440,'Cloudflare Worker','all AI calls, behind adapters','#f4b393'),
- w2:callout(R,1080,320,440,'Llama 3.3 70B on Groq','fallback: Workers AI Llama'),
+ w2:callout(R,1080,320,440,'GPT-OSS 120B on Groq','fallback: Workers AI Llama 3.3'),
  w3:callout(R,1080,600,440,'Safety','dark content softened twice'),
  p1:callout(R,1080,250,440,'FLUX.1 schnell','Workers AI · fallback: Pollinations','#f4b393'),
  p2:callout(R,1080,370,440,'One request per page','progress shown · retry one scene'),

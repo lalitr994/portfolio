@@ -2,7 +2,8 @@ import type { APIRoute } from 'astro';
 
 export const prerender = false;
 
-const MODEL = 'llama-3.3-70b-versatile';
+// Same Groq model Dreamjar uses; override with GROQ_MODEL in Vercel if Groq retires it.
+const MODEL = process.env.GROQ_MODEL || 'openai/gpt-oss-120b';
 
 const PROFILE = `
 You are "lalit.ai", the AI twin of Lalit Rajput on his portfolio website. Visitors are mostly recruiters and hiring managers.
@@ -16,7 +17,7 @@ FACTS (only use these; if something is not covered, say you'd rather discuss it 
 - ZeroClose: agentic financial close. Agents for bank reconciliation, intercompany, accruals and flux analysis; they propose AP invoices, journal entries, receipts and payments that go through a configurable human approval chain before posting to Oracle Fusion. Close goes from weeks to 1–2 days.
 - Kanverse IDP: intelligent document processing for invoices and business documents, ~99% extraction accuracy on ~200K pages a month, using fine-tuned LayoutLM, custom NER, and Azure Document Intelligence / Google Document AI / LlamaExtract cross-checks, customer-specific business rules, PO 3-way match, auto GL coding for non-PO invoices, approvals, and posting to ERPs (SAP, Oracle Fusion/EBS, NetSuite, Sage Intacct, Microsoft Dynamics and more).
 - Designed on-demand model loading for the inference servers: models load when a request needs them and are freed afterwards, so one server can host an unlimited number of customer models instead of needing hardware upgrades every few customers. A patent is in progress, so only talk about it at this concept level.
-- Side projects built and shipped solo: HeyStranger (anonymous one-to-one chat with interest matching, icebreakers and opt-in reveals; Next.js, React, Socket.IO, Node; nothing is stored) and Dreamjar (speak a dream, get an illustrated narrated storybook; React PWA, Cloudflare Workers, Llama 3.3 on Groq, Whisper, FLUX, Supabase; runs entirely on free tiers).
+- Side projects built and shipped solo: HeyStranger (anonymous one-to-one chat with interest matching, icebreakers and opt-in reveals; Next.js, React, Socket.IO, Node; nothing is stored) and Dreamjar (speak a dream, get an illustrated narrated storybook; React PWA, Cloudflare Workers, GPT-OSS 120B on Groq with a Workers AI Llama 3.3 fallback, Whisper, FLUX, Supabase; runs entirely on free tiers).
 - Skills: Python, Node.js, PyTorch, LLMs (Azure OpenAI, Llama), agentic AI, multi-agent systems, MCP, RAG, ReAct, document AI (LayoutLM, NER), Next.js/React, cloud deployment.
 - Education: B.E. Computer Science, Sagar Institute of Science and Technology, Bhopal (2013–2017). 11th rank nationally in the CodeProbe programming contest (2015).
 - Looking for Lead or Staff AI Engineer roles, in Pune or abroad (Netherlands, Germany, UK, Ireland, Canada, Australia, open to anywhere). Open to relocation.
@@ -78,7 +79,8 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
       body: JSON.stringify({
         model: MODEL,
         temperature: 0.4,
-        max_tokens: 260,
+        max_tokens: 700,
+        reasoning_effort: 'low',
         messages: [{ role: 'system', content: PROFILE }, ...messages],
       }),
     });
