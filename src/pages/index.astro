@@ -235,8 +235,20 @@ nav .btn{min-height:40px;padding:0 16px;font-size:14px}
 .st .y{font:600 15px "JetBrains Mono";color:var(--acc)}
 .st h3{font-size:clamp(22px,2.6vw,32px);margin-bottom:8px}
 .st p{color:var(--mut)}
+.st p.co{color:var(--acc);font:600 14px "JetBrains Mono",monospace;margin:-2px 0 8px}
 @media(max-width:640px){.st{grid-template-columns:minmax(0,1fr);gap:4px}}
 
+/* recommendations */
+.recs{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:16px;align-items:start}
+.rec{margin:0;border-radius:24px;background:var(--card);border:1px solid var(--line);padding:clamp(22px,2.6vw,30px);position:relative}
+.rec::before{content:"\201C";position:absolute;top:-6px;right:20px;font:700 96px/1 "Space Grotesk";color:var(--a20)}
+.rec blockquote{margin:0 0 22px;color:var(--soft);font-size:16px;line-height:1.65}
+.rec:first-child blockquote{font-size:17px;color:var(--ink)}
+.rec figcaption{display:flex;gap:12px;align-items:center;font-size:13px;color:var(--mut)}
+.rec figcaption i{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:600 14px Inter;font-style:normal;background:var(--acc);color:var(--on)}
+.rec figcaption b{display:block;color:var(--ink);font-size:15px}
+.rec figcaption em{display:block;font-style:normal;color:var(--acc);margin-top:2px}
+@media(max-width:960px){.recs{grid-template-columns:minmax(0,1fr)}}
 /* contact */
 .contact{text-align:center;overflow:hidden}
 .contact h2{font-size:clamp(56px,13vw,190px);line-height:.9;margin-bottom:30px}
@@ -273,7 +285,7 @@ footer{border-top:1px solid var(--line);padding:24px max(5vw,16px);font-size:13p
     <div>
       <div class="pill"><span class="live"></span>Open to Lead / Staff AI Engineer roles · Pune or anywhere</div>
       <h1>I build AI<br><span class="rot" id="rot">agents</span><br>that ship.</h1>
-      <p class="sub">Lalit Rajput · Lead AI Engineer. 9 years turning enterprise paperwork into autonomous AI workflows for 40+ companies across the US and Europe.</p>
+      <p class="sub">Lalit Rajput · Lead AI Engineer at <b style="color:var(--ink)">Jade Global</b>. 9 years turning enterprise paperwork into autonomous AI workflows for 40+ companies across the US and Europe.</p>
       <div class="cta"><a class="btn pri mag" href="#work">Explore my work →</a><a class="btn mag" href="#twin">Ask my AI twin</a></div>
     </div>
     <div class="gl">
@@ -292,7 +304,7 @@ footer{border-top:1px solid var(--line);padding:24px max(5vw,16px);font-size:13p
   <div class="rv">
     <h2>Hi, I'm Lalit.</h2>
     <p>I've always wanted to build software that people actually use, the kind of app that quietly makes someone's day easier. That's what pulled me into engineering, and it's still what drives me.</p>
-    <p>For <b>9 years at Kanverse.ai</b> I've grown from writing ingestion code to <b>leading the team behind Kanverse Agent Studio</b>. Our AI reads invoices for 40+ enterprises and now runs whole finance processes, like closing the books in 1–2 days instead of weeks.</p>
+    <p>For <b>9 years at Jade Global</b> I've helped build Kanverse.ai, our enterprise AI platform, growing from writing ingestion code to <b>leading the team behind Kanverse Agent Studio</b>. Our AI reads invoices for 40+ enterprises and now runs whole finance processes, like closing the books in 1–2 days instead of weeks.</p>
     <p>In my free time I keep building: <b>HeyStranger</b> and <b>Dreamjar</b> are small products I designed and shipped on my own, just to make something simple and delightful.</p>
     <div class="facts"><span>Pune, India</span><span>Open to relocation</span><span>English · Hindi</span><span>B.E. Computer Science</span></div>
   </div>
@@ -375,11 +387,25 @@ footer{border-top:1px solid var(--line);padding:24px max(5vw,16px);font-size:13p
 
 <section class="band" id="journey"><div class="wrap">
   <h2 class="rv">Nine years, one platform, three roles</h2>
-  <p class="lead rv">Grew with Kanverse.ai from its early days to leading its AI agent platform.</p>
+  <p class="lead rv">At Jade Global, growing with Kanverse.ai from its early days to leading its AI agent platform.</p>
   <div class="tl" id="tl"></div>
 </div></section>
 
-<section class="band contact alt" id="contact"><div class="wrap">
+<section class="band alt" id="words"><div class="wrap">
+  <h2 class="rv">What people say</h2>
+  <p class="lead rv">From recommendations on my LinkedIn, in their own words.</p>
+  <div class="recs">
+    <figure class="rec rv"><blockquote>I worked with Lalit on several complex enterprise implementations of the Kanverse IDP platform, where he consistently demonstrated strong architectural leadership and earned deep customer trust. He translated complex business requirements into scalable, production-grade AI solutions and drove successful go-lives across global customers. Calm, clear, and solutions-driven, Lalit is a trusted partner to both customers and cross-functional teams. I highly recommend him as a senior architect capable of leading complex enterprise AI initiatives.</blockquote>
+      <figcaption><i>AN</i><span><b>Arvind Nehru</b>Customer Success Leader &amp; Professional Services Executive · AI SaaS, IDP, ERP<em>Managed me directly</em></span></figcaption></figure>
+    <figure class="rec rv"><blockquote>During our time together at Kanverse, I saw firsthand his ability to take complex GenAI concepts and turn them into working reality. He has a sharp, no-nonsense approach to problem-solving—whenever we hit a technical wall, Lalit was the one to find the way over it. He’s a brilliant engineer and an even better teammate to have in the trenches.</blockquote>
+      <figcaption><i>HH</i><span><b>Hrishikesh Hirlikar</b>VP of AI and Automation · Ex Head of Innovation Labs at Jade<em>Managed me directly</em></span></figcaption></figure>
+    <figure class="rec rv"><blockquote>I’ve had a great experience working with him. He is dependable, detail-oriented, and consistently delivers quality work on time. He communicates clearly, collaborates well with the team, and takes ownership of his responsibilities. A solid professional you can rely on for critical tasks.</blockquote>
+      <figcaption><i>IW</i><span><b>Ishan Walawalkar</b>Jade Global<em>Worked with me on the same team</em></span></figcaption></figure>
+  </div>
+  <p class="rv" style="margin-top:22px"><a class="btn" href="https://www.linkedin.com/in/lalit-rajput-b63351b3/details/recommendations/">Read them on LinkedIn ↗</a></p>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap">
   <h2 class="rv">Let's build<span>what's next.</span></h2>
   <p class="lead rv" style="margin:0 auto 34px">Hiring an AI lead, or need someone to take agentic AI from demo to production? Let's talk.</p>
   <div class="cta rv"><button class="btn pri mag" id="copy">lalitr994@gmail.com · copy</button><a class="btn mag" href="/Lalit_Rajput_Resume.pdf" download>Download resume ↓</a></div>
@@ -540,7 +566,7 @@ const tl=[["2024 – now","Lead Specialist · Lead AI Engineer","Leading a team 
  ["2022 – 2024","Senior Software Engineer","Fine-tuned LayoutLM and NER, designed on-demand model loading, and bridged product, implementation and customer success.",0],
  ["2017 – 2022","Software Engineer","Built core ingestion, processing workflows and customer configurations for the IDP platform in its early growth.",0],
  ["2013 – 2017","B.E. Computer Science","Sagar Institute of Science and Technology, Bhopal. 11th rank nationally in the CodeProbe programming contest, 2015.",0]];
-$('#tl').innerHTML=tl.map(([y,r,d,n])=>`<div class="st rv ${n?'now':''}"><div class="y">${y}</div><div><h3>${r}</h3><p>${d}</p></div></div>`).join('');
+$('#tl').innerHTML=tl.map(([y,r,d,n])=>`<div class="st rv ${n?'now':''}"><div class="y">${y}</div><div><h3>${r}</h3>${/B\.E\./.test(r)?'':'<p class="co">Jade Global · Kanverse.ai</p>'}<p>${d}</p></div></div>`).join('');
 $$('.rv').forEach(watch);
 
 /* ---- copy email ---- */
