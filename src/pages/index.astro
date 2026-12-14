@@ -12,8 +12,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2307090a'/%3E%3Ccircle cx='10' cy='11' r='3' fill='%239ff5c6'/%3E%3Ccircle cx='22' cy='11' r='3' fill='%237cc7ff'/%3E%3Ccircle cx='16' cy='22' r='3' fill='%239ff5c6'/%3E%3Cpath d='M10 11 22 11 16 22Z' fill='none' stroke='%239ff5c6' stroke-width='1.5'/%3E%3C/svg%3E">
 <script is:inline>
 /* apply saved theme before paint */
-(function(){try{var s=JSON.parse(localStorage.getItem('lr-theme')||'{}');var r=document.documentElement;if(s.p)r.dataset.palette=s.p;
-var m=s.m||'auto';if(m==='auto'){var v=r.dataset.theme;m=(v==='light'||v==='dark')?v:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}r.dataset.mode=m}catch(e){}})();
+(function(){try{var s=JSON.parse(localStorage.getItem('lr-theme2')||'{}');var r=document.documentElement;if(s.p)r.dataset.palette=s.p;
+var m=s.m||'dark';if(m==='auto'){var v=r.dataset.theme;m=(v==='light'||v==='dark')?v:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}r.dataset.mode=m}catch(e){}})();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -426,14 +426,14 @@ readColors();
 
 /* ---- theme picker ---- */
 const PAL=[['neural','Neural','#9ff5c6','#0e8f5a'],['quantum','Quantum','#7cc7ff','#1a5fd6'],['solar','Solar','#ffb38a','#cf4f25'],['aurora','Aurora','#b794ff','#6a3cd4'],['mono','Mono','#d4ff3a','#0b0d0c']];
-let saved={};try{saved=JSON.parse(localStorage.getItem('lr-theme')||'{}')}catch(e){}
-let mode=saved.m||'auto';
+let saved={};try{saved=JSON.parse(localStorage.getItem('lr-theme2')||'{}')}catch(e){}
+let mode=saved.m||'dark';
 $('#sw').innerHTML=PAL.map(([k,n,d,l])=>`<button data-p="${k}" aria-label="${n} palette"><i style="background:linear-gradient(135deg,${d} 50%,${l} 50%)"></i>${n}</button>`).join('');
 function effMode(){if(mode!=='auto')return mode;const v=R.dataset.theme;if(v==='light'||v==='dark')return v;return matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}
-function apply(){R.dataset.mode=effMode();$$('#sw button').forEach(b=>b.classList.toggle('on',b.dataset.p===R.dataset.palette));$$('#md button').forEach(b=>b.classList.toggle('on',b.dataset.m===mode));
-  try{localStorage.setItem('lr-theme',JSON.stringify({p:R.dataset.palette,m:mode}))}catch(e){}readColors();dots();draw()}
-$('#sw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;R.dataset.palette=b.dataset.p;apply()});
-$('#md').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;apply()});
+function apply(save){R.dataset.mode=effMode();$$('#sw button').forEach(b=>b.classList.toggle('on',b.dataset.p===R.dataset.palette));$$('#md button').forEach(b=>b.classList.toggle('on',b.dataset.m===mode));
+  if(save)try{localStorage.setItem('lr-theme2',JSON.stringify({p:R.dataset.palette,m:mode}))}catch(e){}readColors();dots();draw()}
+$('#sw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;R.dataset.palette=b.dataset.p;apply(true)});
+$('#md').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;apply(true)});
 const tp=$('#tp'),tb=$('#tbtn');
 tb.addEventListener('click',()=>{const on=tp.classList.toggle('on');tb.setAttribute('aria-expanded',on)});
 addEventListener('keydown',e=>{if(e.key==='Escape'){tp.classList.remove('on');tb.setAttribute('aria-expanded',false)}});
