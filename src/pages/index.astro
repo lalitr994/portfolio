@@ -306,7 +306,7 @@ footer{border-top:1px solid var(--line);padding:24px max(5vw,16px);font-size:13p
     <div class="tile t2 rv"><h3>Extraction accuracy</h3><div class="n"><span class="cnt" data-to="99">0</span><em>%</em></div><p class="note" style="max-width:24ch">Multi-layer stack: LayoutLM, custom NER, Azure DI, LlamaExtract, Google Doc AI</p>
       <svg class="gauge" viewBox="0 0 150 150"><circle cx="75" cy="75" r="60" style="stroke:var(--line)"/><circle id="arc" cx="75" cy="75" r="60" stroke="url(#gg)" stroke-linecap="round" stroke-dasharray="377" stroke-dashoffset="377" transform="rotate(-90 75 75)" style="transition:stroke-dashoffset 2s cubic-bezier(.2,.7,.2,1)"/><defs><linearGradient id="gg"><stop offset="0" style="stop-color:var(--acc)"/><stop offset="1" style="stop-color:var(--acc2)"/></linearGradient></defs></svg></div>
     <div class="tile t3 rv"><h3>Enterprise customers</h3><div class="n"><span class="cnt" data-to="40">0</span><em>+</em></div><p class="note">United States and Europe</p><canvas class="dots" id="dots"></canvas></div>
-    <div class="tile t4 rv"><h3>Engineers I lead</h3><div class="n">5–8</div><div class="team"><i>LR</i><i>AK</i><i>SM</i><i>PD</i><i>+4</i></div></div>
+    <div class="tile t4 rv"><h3>Engineers I lead</h3><div class="n">8</div><div class="team"><i>LR</i><i>AK</i><i>SM</i><i>PD</i><i>+4</i></div></div>
     <div class="tile t5 rv"><h3>Years building AI platforms</h3><div class="n"><span class="cnt" data-to="9">0</span><em> yrs</em></div><p class="note">2017 → today, from engineer to lead</p></div>
   </div>
   <p class="note" style="margin-top:14px">Team initials are placeholders.</p>
@@ -481,7 +481,7 @@ const dro=new ResizeObserver(dots);dro.observe(dc);
 
 /* ---- cases ---- */
 const cases=[
- {a:"studio",c:"var(--acc)",k:"Lead AI Engineer · 2024 – now",t:"Kanverse Agent Studio",d:"A no-code platform where business users create, configure and deploy AI agents just by describing them.",big:"5–8 engineers",bs:"led end to end",
+ {a:"studio",c:"var(--acc)",k:"Lead AI Engineer · 2024 – now",t:"Kanverse Agent Studio",d:"A no-code platform where business users create, configure and deploy AI agents just by describing them.",big:"Team lead",bs:"8 engineers · design to delivery",
   p:[["Problem","Every new finance automation needed custom engineering."],["My role","Led design and delivery; owned the agent architecture."],["Approach","Build with AI from plain language, RAG, ReAct, multi-agent orchestration, MCP."],["Result","Agents for vendor onboarding, AP and sales orders, live in Teams, Google Chat, Slack and the Studio UI."]],
   f:["Describe the agent in plain English","Generate agent config","Connect tools via MCP","Test with a visible reasoning trace","Deploy to chat channels"],ch:["Python","Node.js","Azure OpenAI","Llama","MCP","RAG"]},
  {a:"zeroclose",c:"var(--acc2)",k:"Agentic finance · 2024 – now",t:"ZeroClose",d:"Agents for bank reconciliation, intercompany, accruals and more run the month-end close, with people approving every posting.",big:"Weeks → 1–2 days",bs:"book-close time",
@@ -515,9 +515,9 @@ $('#mNew').addEventListener('click',()=>{lm='new';$('#mNew').classList.add('on')
 render();const auto=setInterval(()=>{if(lm==='new')req()},2200);if(still)clearInterval(auto);
 
 /* ---- twin chat ---- */
-const QA=[["What does Lalit do?","I'm a Lead AI Engineer at Jade Global on Kanverse.ai. I lead 5–8 engineers building Kanverse Agent Studio, where business users create AI agents in plain language, plus agentic finance automation like ZeroClose."],
+const QA=[["What does Lalit do?","I'm a Lead AI Engineer at Jade Global on Kanverse.ai. I lead a team of 8 engineers building Kanverse Agent Studio, where business users create AI agents in plain language, plus agentic finance automation like ZeroClose."],
  ["Strongest skills?","Taking AI from prototype to production: multi-agent orchestration with RAG, ReAct and MCP, plus deep document AI (fine-tuned LayoutLM and NER) running at ~99% accuracy on ~200K pages a month."],
- ["Has he led teams?","Yes. I lead 5–8 engineers and own delivery end to end, including working directly with customers in the US and Europe on requirements, rollout and stabilisation."],
+ ["Has he led teams?","Yes. I lead a team of 8 engineers and own delivery end to end, including working directly with customers in the US and Europe on requirements, rollout and stabilisation."],
  ["Tell me about ZeroClose","Agents for bank reconciliation, intercompany and accruals prepare entries, people approve them through a configurable chain, and they post to Oracle Fusion. Teams close their books in 1–2 days instead of weeks."],
  ["Open to relocation?","Yes. I'm looking for Lead or Staff AI Engineer roles in Pune, or abroad: the Netherlands, Germany, the UK, Ireland, Canada, Australia or anywhere else."]];
 const msgs=$('#msgs'),qs=$('#qs');
@@ -536,7 +536,7 @@ $('#ask').addEventListener('submit',e=>{e.preventDefault();const v=$('#qi').valu
 addA("Hi! I'm Lalit's AI twin. Ask me anything a recruiter would.");
 
 /* ---- timeline ---- */
-const tl=[["2024 – now","Lead Specialist · Lead AI Engineer","Leading 5–8 engineers on Kanverse Agent Studio and ZeroClose. Agentic workflows for vendor onboarding, AP, sales orders and financial close.",1],
+const tl=[["2024 – now","Lead Specialist · Lead AI Engineer","Leading a team of 8 engineers on Kanverse Agent Studio and ZeroClose. Agentic workflows for vendor onboarding, AP, sales orders and financial close.",1],
  ["2022 – 2024","Senior Software Engineer","Fine-tuned LayoutLM and NER, designed on-demand model loading, and bridged product, implementation and customer success.",0],
  ["2017 – 2022","Software Engineer","Built core ingestion, processing workflows and customer configurations for the IDP platform in its early growth.",0],
  ["2013 – 2017","B.E. Computer Science","Sagar Institute of Science and Technology, Bhopal. 11th rank nationally in the CodeProbe programming contest, 2015.",0]];

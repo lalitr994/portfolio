@@ -167,7 +167,7 @@ const agents=$('agents'),ags=[];AG.forEach(([n,s],i)=>{const x=150+(i%2)*400,y=1
   el('rect',{width:370,height:160,rx:22,fill:last?'none':'#0f0d0b',stroke:last?'#ffb38a':'#ffffff22','stroke-width':2,'stroke-dasharray':last?'8 8':'0'},g);
   el('use',{href:'#bot',x:52,y:68,color:last?'#93a19b':'#ffb38a'},g);txt({x:96,y:64,'font-size':21,class:'hd',fill:'#eef4f1'},n,g);
   txt({x:96,y:98,'font-size':15,class:'mono',fill:last?'#93a19b':'#3ddc97'},last?s:'● '+s,g);ags.push(g)});
-const st6=$('st6'),sts=[];[['No code','agents built by describing them'],['5–8','engineers I lead on this platform'],['4','channels: Teams, Google Chat, Slack, Studio UI']].forEach(([a,b],i)=>{const g=el('g',{transform:`translate(1010,${250+i*170})`,opacity:0},st6);
+const st6=$('st6'),sts=[];[['No code','agents built by describing them'],['8','engineers I lead on this platform'],['4','channels: Teams, Google Chat, Slack, Studio UI']].forEach(([a,b],i)=>{const g=el('g',{transform:`translate(1010,${250+i*170})`,opacity:0},st6);
   txt({'font-size':64,class:'hd',fill:i?'#eef4f1':'#ffb38a'},a,g);txt({y:40,'font-size':19,fill:'#93a19b'},b,g);sts.push(g)});
 
 /* hud */
